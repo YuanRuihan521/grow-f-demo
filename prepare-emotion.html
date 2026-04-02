@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>情绪 & 伴侣协同 - Grow+F</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 图标库 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- 顶部导航 -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+          <i class="fas fa-face-smile-beam text-purple-500 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-purple-600 font-semibold">备孕模式</p>
+          <h1 class="text-xl md:text-2xl font-bold text-gray-800">情绪 & 伴侣协同</h1>
+          <p class="text-gray-500 text-sm">
+            不是一个人在扛，而是一起把不安变成可以商量的计划
+          </p>
+        </div>
+      </div>
+      <a
+        href="Grow+F.html"
+        class="text-sm text-gray-500 hover:text-purple-500 flex items-center"
+      >
+        <i class="fas fa-arrow-left mr-1"></i> 返回首页
+      </a>
+    </header>
+
+    <!-- 心情打卡 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+            <i class="fas fa-heart-pulse text-purple-500 mr-2"></i> 今日心情打卡
+          </h2>
+          <p class="text-sm text-gray-600">
+            每天 10 秒钟，对自己的状态诚实一句话就够了。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            data-mood="ok"
+            class="mood-btn px-3 py-2 rounded-full bg-green-100 text-green-700 text-sm flex items-center"
+          >
+            <i class="fas fa-face-smile mr-1"></i> 还可以
+          </button>
+          <button
+            data-mood="tired"
+            class="mood-btn px-3 py-2 rounded-full bg-amber-100 text-amber-700 text-sm flex items-center"
+          >
+            <i class="fas fa-face-meh mr-1"></i> 有点累
+          </button>
+          <button
+            data-mood="bad"
+            class="mood-btn px-3 py-2 rounded-full bg-rose-100 text-rose-700 text-sm flex items-center"
+          >
+            <i class="fas fa-face-frown-open mr-1"></i> 很焦虑
+          </button>
+        </div>
+      </div>
+      <div id="moodResult" class="mt-3 text-sm text-gray-700">
+        今天还没有记录心情。
+      </div>
+      <p class="mt-2 text-xs text-gray-400">
+        记录结果只保存在你的浏览器，是给你和伴侣看的“情绪温度计”，不是成绩单。
+      </p>
+    </section>
+
+    <!-- 主体 -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左侧：沟通 & 计划 -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- 对话话题 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-comments text-purple-500 mr-2"></i> 可以一起聊的 5 个话题
+          </h2>
+          <p class="text-sm text-gray-600 mb-3">
+            很多矛盾不是来自“观点不同”，而是从来没有好好说过这些问题。下面这 5
+            个问题，可以当作你们的小型对话脚本。
+          </p>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-gray-700">
+            <li>
+              如果一年内暂时没有怀上，我们各自会怎么安慰自己？还能怎么互相支持？
+            </li>
+            <li>
+              备孕期间，我们希望生活节奏是什么样的（工作、休息、社交）？有没有需要调整的地方？
+            </li>
+            <li>
+              我们最担心的是什么：检查结果？家庭压力？经济问题？可以按重要程度排个序。
+            </li>
+            <li>
+              吵架或意见不合时，我们是更希望“当下说清楚”，还是“约定一个时间再谈”？能不能先约好规则？
+            </li>
+            <li>
+              除了“生宝宝”，未来三年，我们还最想一起完成的三件事是什么？
+            </li>
+          </ol>
+        </section>
+
+        <!-- 伴侣支持清单 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-people-arrows text-purple-500 mr-2"></i> 伴侣支持清单
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div class="bg-purple-50 rounded-lg p-3">
+              <h3 class="font-semibold mb-2">Ta 可以怎么支持你？</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>关键检查时陪同就诊，帮忙记下医生的重要提示。</li>
+                <li>一起调整作息，约定一个共同的“睡觉时间”。</li>
+                <li>当你情绪低落时，多听少批评，先回应感受再给建议。</li>
+              </ul>
+            </div>
+            <div class="bg-indigo-50 rounded-lg p-3">
+              <h3 class="font-semibold mb-2">你可以怎么告诉 Ta？</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>尽量用“我感觉……”开头，而不是“你总是……”。</li>
+                <li>说清楚具体需要，比如“我希望下周体检你能陪我去”。</li>
+                <li>当 Ta 做得不错时，直接说“谢谢你，我感觉被支持了”。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 小仪式感 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-gift text-purple-500 mr-2"></i> 每周一个“小仪式”：未来信
+          </h2>
+          <p class="text-sm text-gray-600 mb-2">
+            你们可以约好，每周找一个晚上，各自写一封“未来信”给未来的自己或未来的小家，不必给别人看。
+          </p>
+          <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+            <li>写下这周的辛苦、开心、害怕和期待。</li>
+            <li>写下如果有了宝宝，希望他/她看到的是一个怎样的爸爸妈妈。</li>
+            <li>写下就算没有孩子，你们仍然想一起完成的事情。</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- 右侧：情绪急救 & 求助路径 -->
+      <aside class="space-y-6">
+        <!-- 情绪急救小卡 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-kit-medical text-purple-500 mr-2"></i> 情绪急救小卡
+          </h2>
+          <ul class="text-sm text-gray-700 space-y-2">
+            <li>· 先暂停刷社交媒体 24 小时，减少“不必要的比较”。</li>
+            <li>· 给自己设一个“小任务”：吃好一顿饭、出门走 20 分钟、按时睡觉一次。</li>
+            <li>· 找一个信任的人，约一个明确的聊天时间，而不是“有空再说”。</li>
+            <li>
+              ·
+              如果连续两周以上明显提不起劲、对任何事都没兴趣，建议考虑专业心理支持。
+            </li>
+          </ul>
+        </section>
+
+        <!-- 求助路径 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-life-ring text-purple-500 mr-2"></i> 可以向谁求助？
+          </h2>
+          <ul class="text-sm text-gray-700 space-y-2">
+            <li>· 产科 / 生殖医学科医生：关于检查结果和备孕方案的问题。</li>
+            <li>· 心理咨询师：当情绪影响到睡眠、工作、人际关系时。</li>
+            <li>
+              · 可靠的家人朋友：帮你分担家务、陪同就诊，而不是只说“你别想太多”。
+            </li>
+          </ul>
+          <p class="text-xs text-gray-400 mt-2">
+            后续可以和「心理导航」模块打通，在这里直接跳转到对应的资源或咨询入口。
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const moodBtns = document.querySelectorAll(".mood-btn");
+    const moodResult = document.getElementById("moodResult");
+
+    function renderMood() {
+      const raw = localStorage.getItem("prepare_mood_today");
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const map = {
+        ok: '今天的心情：<span class="text-green-600 font-medium">还可以</span>，说明你已经在努力平衡生活和备孕。',
+        tired:
+          '今天的心情：<span class="text-amber-600 font-medium">有点累</span>，可以考虑给自己放个小假。',
+        bad: '今天的心情：<span class="text-rose-600 font-medium">很焦虑</span>，请记得，你不需要一个人扛。'
+      };
+      moodResult.innerHTML = map[data.mood] || "今天还没有记录心情。";
+    }
+
+    moodBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mood = btn.getAttribute("data-mood");
+        localStorage.setItem(
+          "prepare_mood_today",
+          JSON.stringify({ mood, date: new Date().toISOString().slice(0, 10) })
+        );
+        renderMood();
+      });
+    });
+
+    renderMood();
+  </script>
+</body>
+</html>

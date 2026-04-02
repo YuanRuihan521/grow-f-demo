@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>胎动 & 睡眠记录 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <!-- 顶部 -->
+  <header class="flex items-center justify-between mb-6">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center">
+        <i class="fas fa-baby text-sky-500 text-xl"></i>
+      </div>
+      <div>
+        <p class="text-xs text-sky-600 font-semibold">怀孕模式</p>
+        <h1 class="text-xl md:text-2xl font-bold text-gray-800">胎动 & 睡眠记录</h1>
+        <p class="text-gray-500 text-sm">
+          用简单好用的小工具，把胎动和睡眠的“感觉”变成看得见的记录。
+        </p>
+      </div>
+    </div>
+    <a href="Grow+F.html" class="text-sm text-gray-500 hover:text-sky-500 flex items-center">
+      <i class="fas fa-arrow-left mr-1"></i> 返回首页
+    </a>
+  </header>
+
+  <!-- 主体 -->
+  <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- 左：胎动计数 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 lg:col-span-2">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+        <i class="fas fa-heartbeat text-sky-500 mr-2"></i> 今天的胎动记录
+      </h2>
+      <p class="text-sm text-gray-600 mb-3">
+        建议从孕 28 周左右开始有意识地感受胎动。下面是一个非常简化的“10 次胎动统计”工具，仅供参考，异常情况请优先联系医生。
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 mb-4">
+        <div class="flex items-center space-x-2">
+          <span class="text-sm text-gray-600">日期：</span>
+          <input id="fmDate" type="date"
+                 class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+        </div>
+        <div class="flex items-center space-x-3">
+          <button id="addKick"
+                  class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-sm font-medium">
+            记录一次胎动
+          </button>
+          <button id="resetKick"
+                  class="px-3 py-2 rounded-lg border border-gray-200 text-gray-600 text-xs">
+            清零
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="bg-sky-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500 mb-1">当前计数</p>
+          <p id="kickCount" class="text-2xl font-semibold text-gray-800">0</p>
+          <p class="text-xs text-gray-500 mt-1">目标：10 次/次观察</p>
+        </div>
+        <div class="bg-emerald-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500 mb-1">开始记录时间</p>
+          <p id="startTime" class="text-sm text-gray-800">--</p>
+          <p class="text-xs text-gray-500 mt-1">可以当作一段小小的“和宝宝相处时间”。</p>
+        </div>
+        <div class="bg-amber-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500 mb-1">完成 10 次所用时间</p>
+          <p id="duration" class="text-sm text-gray-800">--</p>
+          <p class="text-xs text-gray-500 mt-1">
+            只是帮助你了解宝宝平时的大致活动节奏，不是诊断标准。
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <h3 class="text-sm font-semibold text-gray-800 mb-2">历史记录（保存在本机）</h3>
+        <div id="history" class="space-y-1 text-xs text-gray-700 border border-gray-100 rounded-lg p-3 max-h-40 overflow-y-auto">
+          暂无记录，今天可以先尝试记录一次胎动体验。
+        </div>
+      </div>
+    </section>
+
+    <!-- 右：睡眠记录 & 小贴士 -->
+    <aside class="space-y-6">
+      <section class="bg-white rounded-xl shadow-sm p-5">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-moon text-sky-500 mr-2"></i> 简单睡眠记录
+        </h2>
+        <p class="text-xs text-gray-500 mb-2">
+          不需要记得很复杂，只要大致知道自己“睡得够不够、质量如何”。
+        </p>
+        <div class="space-y-2 text-sm">
+          <div>
+            <label class="block text-gray-600 mb-1">昨晚入睡时间</label>
+            <input id="sleepStart" type="time"

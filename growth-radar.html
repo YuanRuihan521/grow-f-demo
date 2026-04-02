@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生长发育雷达 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <!-- 顶部 -->
+  <header class="flex items-center justify-between mb-6">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+        <i class="fas fa-child-reaching text-green-500 text-xl"></i>
+      </div>
+      <div>
+        <p class="text-xs text-green-600 font-semibold">育儿模式</p>
+        <h1 class="text-xl md:text-2xl font-bold text-gray-800">生长发育雷达</h1>
+        <p class="text-gray-500 text-sm">
+          用简单的记录，把「身高体重变化」「儿保医生建议」放在同一张图里。
+        </p>
+      </div>
+    </div>
+    <a href="Grow+F.html"
+       class="text-sm text-gray-500 hover:text-green-500 flex items-center">
+      <i class="fas fa-arrow-left mr-1"></i> 返回首页
+    </a>
+  </header>
+
+  <!-- 基本信息 & 本周概览 -->
+  <section class="bg-white rounded-xl shadow-sm p-5 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-2">
+        <h2 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+          <i class="fas fa-baby text-green-500 mr-2"></i> 宝宝基本信息
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+          <div>
+            <label class="block text-gray-600 mb-1">昵称</label>
+            <input id="babyName" type="text"
+                   class="w-full border border-gray-200 rounded-lg px-3 py-2
+                          focus:outline-none focus:ring-2 focus:ring-green-300"
+                   placeholder="如：小豆豆" />
+          </div>
+          <div>
+            <label class="block text-gray-600 mb-1">月龄</label>
+            <input id="babyMonth" type="number" min="0" max="60"
+                   class="w-full border border-gray-200 rounded-lg px-3 py-2
+                          focus:outline-none focus:ring-2 focus:ring-green-300"
+                   placeholder="单位：月" />
+          </div>
+          <div>
+            <label class="block text-gray-600 mb-1">性别</label>
+            <select id="babyGender"
+                    class="w-full border border-gray-200 rounded-lg px-3 py-2
+                           focus:outline-none focus:ring-2 focus:ring-green-300">
+              <option value="">未选择</option>
+              <option value="boy">男宝</option>
+              <option value="girl">女宝</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button id="saveProfile"
+                    class="w-full bg-green-500 hover:bg-green-600 text-white
+                           rounded-lg py-2 text-sm font-medium">
+              保存信息
+            </button>
+          </div>
+        </div>
+        <p id="profileHint"
+           class="mt-2 text-xs text-gray-400">
+          信息只保存在你的浏览器中，方便你在下次打开页面时自动带出。
+        </p>
+      </div>
+
+      <div class="bg-green-50 rounded-lg p-4 text-sm text-gray-700">
+        <p class="text-xs text-gray-500 mb-1">温馨提示</p>
+        <p class="mb-2">
+          本页提供的是 <span class="font-semibold">记录和趋势参考</span>，
+          不做具体医学诊断。如对宝宝生长发育有任何担心，请优先咨询儿保门诊。
+        </p>
+        <p class="text-xs text-gray-400">
+          可以截图或带着手机，直接把记录展示给医生看。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生长记录 + 变化雷达 -->
+  <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- 左：记录表单 & 列表 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 lg:col-span-2">
+      <h2 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+        <i class="fas fa-ruler-vertical text-green-500 mr-2"></i> 身高体重记录
+      </h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm mb-4">
+        <div>
+          <label class="block text-gray-600 mb-1">月龄</label>
+          <input id="logMonth" type="number" min="0" max="60"
+                 class="w-full border border-gray-200 rounded-lg px-3 py-2
+                        focus:outline-none focus:ring-2 focus:ring-green-300"
+                 placeholder="月" />
+        </div>
+        <div>
+          <label class="block text-gray-600 mb-1">身高 (cm)</label>
+          <input id="logHeight" type="number" step="0.1"
+                 class="w-full border border-gray-200 rounded-lg px-3 py-2
+                        focus:outline-none focus:ring-2 focus:ring-green-300"
+                 placeholder="如：65.0" />
+        </div>
+        <div>
+          <label class="block text-gray-600 mb-1">体重 (kg)</label>
+          <input id="logWeight" type="number" step="0.01"
+                 class="w-full border border-gray-200 rounded-lg px-3 py-2
+                        focus:outline-none focus:ring-2 focus:ring-green-300"
+                 placeholder="如：7.2" />
+        </div>
+        <div>
+          <label class="block text-gray-600 mb-1">记录日期</label>
+          <input id="logDate" type="date"
+                 class="w-full border border-gray-200 rounded-lg px-3 py-2
+                        focus:outline-none focus:ring-2 focus:ring-green-300" />
+        </div>
+        <div class="flex items-end">
+          <button id="addRecord"
+                  class="w-full bg-green-500 hover:bg-green-600 text-white
+                         rounded-lg py-2 text-sm font-medium">
+            添加记录
+          </button>
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-400 mb-3">
+        建议尽量使用同一台秤、同一时间段测量（例如早上）、宝宝状态相对安静时测量。
+      </p>
+
+      <div class="overflow-x-auto text-sm">
+        <table class="min-w-full border border-gray-100 rounded-lg overflow-hidden">
+          <thead class="bg-gray-50">
+          <tr>
+            <th class="px-3 py-2 border-b text-left">日期</th>
+            <th class="px-3 py-2 border-b text-left">月龄</th>
+            <th class="px-3 py-2 border-b text-left">身高 (cm)</th>
+            <th class="px-3 py-2 border-b text-left">体重 (kg)</th>
+            <th class="px-3 py-2 border-b text-left">与上次变化</th>
+          </tr>
+          </thead>
+          <tbody id="recordTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 右：变化提示卡片 -->
+    <aside class="space-y-6">
+      <section class="bg-white rounded-xl shadow-sm p-5 text-sm text-gray-700">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-chart-line text-green-500 mr-2"></i> 趋势小结
+        </h2>
+        <p id="trendSummary" class="mb-2">
+          目前还没有记录，添加 2 条以上记录后，会自动生成趋势小结。
+        </p>
+        <ul id="trendList" class="list-disc pl-5 space-y-1"></ul>
+      </section>
+
+      <section class="bg-white rounded-xl shadow-sm p-5 text-sm text-gray-700">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-circle-info text-green-500 mr-2"></i> 何时考虑就诊？
+        </h2>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>与儿保给出的生长曲线相比，持续在较低或较高的一侧，需要医生综合评估。</li>
+          <li>短时间内身高体重几乎没有变化，或突然变化非常明显时。</li>
+          <li>伴随精神差、食欲明显下降、反复发热等其他症状时，应尽快就医。</li>
+        </ul>
+        <p class="text-xs text-gray-400 mt-2">
+          本页不替代 WHO 生长标准曲线，只是帮你整理和展示记录，最终解读请交给专业医生。
+        </p>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+  const profileKey = "growth_profile";
+  const recordsKey = "growth_records";
+
+  const babyNameEl = document.getElementById("babyName");
+  const babyMonthEl = document.getElementById("babyMonth");
+  const babyGenderEl = document.getElementById("babyGender");
+  const saveProfileBtn = document.getElementById("saveProfile");
+
+  function loadProfile() {
+    const raw = localStorage.getItem(profileKey);
+    if (!raw) return;
+    try {
+      const p = JSON.parse(raw);
+      if (p.name) babyNameEl.value = p.name;
+      if (p.month != null) babyMonthEl.value = p.month;
+      if (p.gender) babyGenderEl.value = p.gender;
+    } catch (e) {}
+  }
+
+  function saveProfile() {
+    const data = {
+      name: babyNameEl.value.trim(),
+      month: babyMonthEl.value ? Number(babyMonthEl.value) : null,
+      gender: babyGenderEl.value
+    };
+    localStorage.setItem(profileKey, JSON.stringify(data));
+    const hint = document.getElementById("profileHint");
+    hint.textContent = "已保存。下次打开页面会自动带出这些信息（仅保存在本机）。";
+  }
+
+  saveProfileBtn.addEventListener("click", saveProfile);
+  loadProfile();
+
+  // 生长记录
+  const logMonthEl = document.getElementById("logMonth");
+  const logHeightEl = document.getElementById("logHeight");
+  const logWeightEl = document.getElementById("logWeight");
+  const logDateEl = document.getElementById("logDate");
+  const addRecordBtn = document.getElementById("addRecord");
+  const recordTableBody = document.getElementById("recordTableBody");
+  const trendSummaryEl = document.getElementById("trendSummary");
+  const trendListEl = document.getElementById("trendList");
+
+  function loadRecords() {
+    const raw = localStorage.getItem(recordsKey);
+    if (!raw) return [];
+    try {
+      return JSON.parse(raw) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRecords(list) {
+    localStorage.setItem(recordsKey, JSON.stringify(list));
+  }
+
+  function renderRecords() {
+    const list = loadRecords().sort((a, b) => new Date(a.date) - new Date(b.date));
+    recordTableBody.innerHTML = "";
+    trendListEl.innerHTML = "";
+    if (list.length === 0) {
+      trendSummaryEl.textContent = "目前还没有记录，添加 2 条以上记录后，会自动生成趋势小结。";
+      return;
+    }
+
+    let last = null;
+    let totalHeightChange = 0;
+    let totalWeightChange = 0;
+
+    list.forEach((item, index) => {
+      let changeText = "-";
+      if (last) {
+        const hDiff = item.height - last.height;
+        const wDiff = item.weight - last.weight;
+        totalHeightChange += hDiff;
+        totalWeightChange += wDiff;
+        changeText =
+          "身高 " + (hDiff >= 0 ? "+" : "") + hDiff.toFixed(1) +
+          "cm / 体重 " + (wDiff >= 0 ? "+" : "") + wDiff.toFixed(2) + "kg";
+      }
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-gray-50";
+      tr.innerHTML = `
+        <td class="px-3 py-2 border-b">${item.date || "-"}</td>
+        <td class="px-3 py-2 border-b">${item.month ?? "-"}</td>
+        <td class="px-3 py-2 border-b">${item.height.toFixed(1)}</td>
+        <td class="px-3 py-2 border-b">${item.weight.toFixed(2)}</td>
+        <td class="px-3 py-2 border-b text-gray-600">${changeText}</td>
+      `;
+      recordTableBody.appendChild(tr);
+      last = item;
+    });
+
+    if (list.length > 1) {
+      const monthsSpan = list[list.length - 1].month - list[0].month;
+      const heightAvg = monthsSpan > 0 ? totalHeightChange / monthsSpan : 0;
+      const weightAvg = monthsSpan > 0 ? totalWeightChange / monthsSpan : 0;
+      trendSummaryEl.textContent =
+        "已记录 " + list.length + " 次数据，以下是基于这些记录的粗略趋势（仅供你和医生参考）：";
+
+      const items = [];
+      if (heightAvg) {
+        items.push(
+          "平均每月身高变化约 " + heightAvg.toFixed(1) + " cm（不同月龄阶段会有差异，以儿保医生判断为准）。"
+        );
+      }
+      if (weightAvg) {
+        items.push(
+          "平均每月体重变化约 " + weightAvg.toFixed(2) + " kg，需结合喂养、活动量等综合评估。"
+        );
+      }
+      items.push("请务必携带这些记录给儿保或保健医生，由专业人士结合生长曲线综合解读。");
+
+      trendListEl.innerHTML = items.map(t => `<li>${t}</li>`).join("");
+    } else {
+      trendSummaryEl.textContent = "已经有一条记录，继续记录几次后，就能看到身高体重变化趋势。";
+    }
+  }
+
+  function addRecord() {
+    const month = logMonthEl.value ? Number(logMonthEl.value) : null;
+    const height = Number(logHeightEl.value);
+    const weight = Number(logWeightEl.value);
+    const date = logDateEl.value;
+
+    if (!month && month !== 0) {
+      alert("请填写月龄。");
+      return;
+    }
+    if (!height || !weight) {
+      alert("请填写身高和体重。");
+      return;
+    }
+
+    const list = loadRecords();
+    list.push({ month, height, weight, date });
+    saveRecords(list);
+
+    logHeightEl.value = "";
+    logWeightEl.value = "";
+    renderRecords();
+  }
+
+  addRecordBtn.addEventListener("click", addRecord);
+  renderRecords();
+</script>
+</body>
+</html>

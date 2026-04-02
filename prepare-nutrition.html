@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>备孕营养 & 体重管理 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- 顶部 -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+          <i class="fas fa-apple-whole text-green-500 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-green-600 font-semibold">备孕模式</p>
+          <h1 class="text-xl md:text-2xl font-bold text-gray-800">营养 & 体重管理</h1>
+          <p class="text-gray-500 text-sm">轻负担的好状态，是吃出来的，不是饿出来的</p>
+        </div>
+      </div>
+      <a href="Grow+F.html"
+         class="text-sm text-gray-500 hover:text-green-500 flex items-center">
+        <i class="fas fa-arrow-left mr-1"></i> 返回首页
+      </a>
+    </header>
+
+    <!-- BMI 工具 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800 mb-1">快速 BMI 评估</h2>
+          <p class="text-sm text-gray-600">
+            先了解一下自己大概处于哪个体重区间，再来谈“需要不需要减重/增重”。
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 w-full md:w-auto">
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">身高（cm）</label>
+            <input id="heightInput" type="number"
+                   class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+                          focus:outline-none focus:ring-2 focus:ring-green-300"
+                   placeholder="如 162">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">体重（kg）</label>
+            <input id="weightInput" type="number"
+                   class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+                          focus:outline-none focus:ring-2 focus:ring-green-300"
+                   placeholder="如 54">
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+        <div class="bg-green-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500 mb-1">当前 BMI</p>
+          <p id="bmiValue" class="text-lg font-semibold text-gray-800">--</p>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500 mb-1">体重评估</p>
+          <p id="bmiStatus" class="text-sm text-gray-800">请先输入身高体重</p>
+        </div>
+        <div class="bg-amber-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500 mb-1">备孕建议</p>
+          <p id="bmiAdvice" class="text-sm text-gray-800">
+            系统会根据结果给出简单建议
+          </p>
+        </div>
+      </div>
+
+      <button id="calcBtn"
+              class="mt-4 px-4 py-2 rounded-lg bg-green-500 hover:bg-green-600
+                     text-white text-sm font-medium">
+        计算并生成建议
+      </button>
+    </section>
+
+    <!-- 主体 -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左：饮食 + 体重 -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- 一周饮食结构 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-utensils text-green-500 mr-2"></i> 一周饮食结构示例
+          </h2>
+          <p class="text-sm text-gray-600 mb-3">
+            主原则：<span class="font-semibold">多样饮食、足够蛋白、少糖少油</span>。
+            不追求完美，只要大方向正确就已经很好。
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-green-50 rounded-lg p-4">
+              <h3 class="font-semibold mb-1">早餐重点</h3>
+              <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                <li>主食：燕麦、全麦面包、杂粮馒头</li>
+                <li>蛋白：鸡蛋、豆浆、酸奶（二选一）</li>
+                <li>再配一份水果：橙子 / 苹果 / 蓝莓等</li>
+              </ul>
+            </div>
+            <div class="bg-blue-50 rounded-lg p-4">
+              <h3 class="font-semibold mb-1">午餐重点</h3>
+              <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                <li>一份优质蛋白：鱼、鸡胸肉、牛肉、豆腐</li>
+                <li>两份以上蔬菜，颜色越丰富越好</li>
+                <li>主食以粗粮为主：糙米、玉米、红薯</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 rounded-lg p-4">
+              <h3 class="font-semibold mb-1">晚餐 & 加餐</h3>
+              <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                <li>晚餐七分饱，少油少盐，避免太晚吃。</li>
+                <li>加餐可选坚果一小把、酸奶或水果。</li>
+                <li>减少“报复性宵夜”和含糖饮料。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 体重 & 运动 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-weight-scale text-green-500 mr-2"></i> 体重管理 & 运动建议
+          </h2>
+          <p class="text-sm text-gray-600 mb-3">
+            不要求“立刻瘦 10 斤”，而是让身体在半年内走向一个更舒服、更稳定的状态。
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div class="bg-gray-50 rounded-lg p-4">
+              <h3 class="font-semibold mb-1">体重目标</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>BMI &lt; 18.5：重点是增重和增加肌肉，别继续节食。</li>
+                <li>18.5–23.9：维持即可，专注睡眠和营养。</li>
+                <li>≥ 24：可以目标每月缓慢下降 1–2kg，避免极端减肥。</li>
+              </ul>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4">
+              <h3 class="font-semibold mb-1">运动组合</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>每周 ≥3 次中等强度有氧（快走、慢跑、骑行等）。</li>
+                <li>每周 2 次简单力量训练：深蹲、平板支撑、弹力带。</li>
+                <li>有心血管或关节问题时，一定要先咨询医生。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 记录示例 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-table text-green-500 mr-2"></i> 一周记录示例
+          </h2>
+          <p class="text-sm text-gray-600 mb-3">
+            可以在纸质本子、备忘录或 Excel 里照着记，不需要太复杂。
+          </p>
+          <div class="overflow-x-auto text-sm">
+            <table class="min-w-full border border-gray-100 rounded-lg overflow-hidden">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-3 py-2 border-b text-left">日期</th>
+                  <th class="px-3 py-2 border-b text-left">体重（kg）</th>
+                  <th class="px-3 py-2 border-b text-left">运动</th>
+                  <th class="px-3 py-2 border-b text-left">饮食评价</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b">周一</td>
+                  <td class="px-3 py-2 border-b">54.2</td>
+                  <td class="px-3 py-2 border-b">快走 30 分钟</td>
+                  <td class="px-3 py-2 border-b">饮食清淡，晚餐少油</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b">周二</td>
+                  <td class="px-3 py-2 border-b">54.0</td>
+                  <td class="px-3 py-2 border-b">力量训练 20 分钟</td>
+                  <td class="px-3 py-2 border-b">中午外卖略油，晚餐控制</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b">周三</td>
+                  <td class="px-3 py-2 border-b">54.1</td>
+                  <td class="px-3 py-2 border-b">散步 40 分钟</td>
+                  <td class="px-3 py-2 border-b">情绪不好吃了甜点，但没有放纵</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右：饮食红绿灯 & 小提示 -->
+      <aside class="space-y-6">
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-traffic-light text-green-500 mr-2"></i> 备孕饮食红绿灯
+          </h2>
+          <div class="space-y-3 text-sm">
+            <div class="bg-green-50 rounded-lg p-3">
+              <p class="font-semibold text-green-700 mb-1">✅ 常吃没问题</p>
+              <p class="text-gray-700">
+                新鲜蔬菜水果、坚果、全谷物、鱼类、瘦肉、鸡蛋、豆制品。
+              </p>
+            </div>
+            <div class="bg-amber-50 rounded-lg p-3">
+              <p class="font-semibold text-yellow-700 mb-1">⚠️ 控制频率</p>
+              <p class="text-gray-700">
+                奶茶、甜点、油炸、烧烤等，不必“完全戒掉”，但要减少出现的次数和分量。
+              </p>
+            </div>
+            <div class="bg-red-50 rounded-lg p-3">
+              <p class="font-semibold text-red-700 mb-1">⛔ 尽量避免</p>
+              <p class="text-gray-700">
+                大量饮酒、极端节食减肥、来路不明的减肥药/“速瘦”保健品。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-heart text-green-500 mr-2"></i> 温馨提示
+          </h2>
+          <ul class="text-sm text-gray-700 space-y-2">
+            <li>· 已经在严格节食的人，备孕前需要慢慢恢复到正常饮食。</li>
+            <li>· 有多囊、糖尿病、甲状腺疾病等情况，饮食方案要按医生或营养师建议来。</li>
+            <li>· 和伴侣一起调整作息、饮食和运动，会比你一个人“硬撑”更容易坚持。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const hInput = document.getElementById('heightInput');
+    const wInput = document.getElementById('weightInput');
+    const calcBtn = document.getElementById('calcBtn');
+    const bmiValue = document.getElementById('bmiValue');
+    const bmiStatus = document.getElementById('bmiStatus');
+    const bmiAdvice = document.getElementById('bmiAdvice');
+
+    calcBtn.addEventListener('click', () => {
+      const h = parseFloat(hInput.value);
+      const w = parseFloat(wInput.value);
+      if (!h || !w || h <= 0 || w <= 0) {
+        bmiValue.textContent = '--';
+        bmiStatus.textContent = '请正确填写身高体重';
+        bmiAdvice.textContent = '身高单位是厘米，体重单位是千克。';
+        return;
+      }
+      const bmi = w / Math.pow(h / 100, 2);
+      bmiValue.textContent = bmi.toFixed(1);
+
+      let status = '';
+      let advice = '';
+      if (bmi < 18.5) {
+        status = '偏瘦';
+        advice = '建议增加总能量和优质蛋白，让身体储备更充足再怀孕。';
+      } else if (bmi < 24) {
+        status = '正常范围';
+        advice = '保持现在的生活方式即可，重点保证睡眠和规律运动。';
+      } else if (bmi < 28) {
+        status = '超重';
+        advice = '可以提前 3–6 个月，通过饮食管理 + 运动慢慢减重，避免过度节食。';
+      } else {
+        status = '肥胖';
+        advice = '建议在医生指导下减重，并监测血压、血糖、血脂等指标，再考虑怀孕时间。';
+      }
+      bmiStatus.textContent = status;
+      bmiAdvice.textContent = advice;
+    });
+  </script>
+</body>
+</html>

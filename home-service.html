@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>暖翼上门 - 孕产育上门服务预约</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 统一样式，与原有页面保持一致 */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .page-header { margin-bottom: 2rem; }
+    .page-header h1 { font-size: 1.8rem; color: #374151; display: flex; align-items: center; }
+    .page-header p { color: #6b7280; margin-top: 0.5rem; font-size: 0.95rem; }
+    .grid { display: grid; gap: 1.5rem; }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .bg-white { background-color: #fff; }
+    .rounded-xl { border-radius: 1rem; }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1); }
+    .p-5 { padding: 1.25rem; }
+    .text-lg { font-size: 1.125rem; }
+    .font-bold { font-weight: 600; }
+    .text-orange-800 { color: #9a3412; }
+    .mb-4 { margin-bottom: 1rem; }
+    .space-y-3 { gap: 0.75rem; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .text-sm { font-size: 0.875rem; }
+    .text-orange-600 { color: #f97316; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .border { border: 1px solid #e5e7eb; }
+    .w-full { width: 100%; }
+    .w-8 {
+      width: 40px;        /* 想更小可以改成 32px 等 */
+    }
+    .h-8 {
+      height: 40px;
+    }
+    .rounded-full {
+      border-radius: 9999px;  /* 变成圆形头像 */
+      object-fit: cover;      /* 按比例裁剪成正方形，不会被压扁 */
+    }
+    .mr-2 {
+      margin-right: 0.5rem;
+    }
+    .service-image {
+      width: 100%;        /* 等宽 */
+      height: 220px;      /* 等高：想再高/再矮可以改这个值 */
+      object-fit: cover;  /* 等比例裁剪，不变形 */
+      border-radius: 0.75rem;
+      display: block;
+    }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .bg-orange-500 { background-color: #f97316; }
+    .text-white { color: #fff; }
+    .hover\:bg-orange-600:hover { background-color: #ea580c; }
+    .text-gray-600 { color: #6b7280; }
+    .mt-3 { margin-top: 0.75rem; }
+    .p-3 { padding: 0.75rem; }
+    .bg-gray-50 { background-color: #f9fafb; }
+    .rounded { border-radius: 0.5rem; }
+    .text-xs { font-size: 0.75rem; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 0.5rem; }
+    .flex-wrap { flex-wrap: wrap; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .bg-orange-100 { background-color: #fed7aa; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div class="container mx-auto p-6">
+    <div class="page-header">
+      <h1 class="flex items-center">
+        <i class="fas fa-house-user text-orange-500 mr-3"></i>暖翼上门
+      </h1>
+      <p>专业服务上门，让孕产育更省心、更安心</p>
+    </div>
+
+    <!-- 服务筛选 -->
+    <div class="bg-white rounded-xl shadow p-5 mb-6">
+      <h2 class="text-lg font-bold text-orange-800 mb-4">服务筛选</h2>
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm">月嫂服务</span>
+        <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">育儿嫂服务</span>
+        <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">产后护理</span>
+        <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">宝宝体检</span>
+        <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">家庭保洁</span>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <div class="w-full md:w-auto">
+          <label class="block text-xs text-gray-700 mb-1">服务城市</label>
+          <select class="border rounded p-2 text-sm">
+            <option>请选择城市</option>
+          </select>
+        </div>
+        <div class="w-full md:w-auto">
+          <label class="block text-xs text-gray-700 mb-1">服务日期</label>
+          <input type="date" class="border rounded p-2 text-sm">
+        </div>
+        <div class="w-full md:w-auto">
+          <label class="block text-xs text-gray-700 mb-1">预算范围</label>
+          <select class="border rounded p-2 text-sm">
+            <option>不限</option>
+            <option>5000元以下</option>
+            <option>5000-10000元</option>
+            <option>10000元以上</option>
+          </select>
+        </div>
+        <div class="w-full md:w-auto flex items-end">
+          <button class="bg-orange-500 text-white py-2 px-4 rounded text-sm hover:bg-orange-600">
+            搜索服务
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 热门服务推荐 -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- 月嫂服务 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <img src="./images/月嫂.jpg" alt="月嫂服务" class="service-image mb-3">
+        <h3 class="text-lg font-bold text-orange-800 mb-1">金牌月嫂服务</h3>
+        <div class="flex items-center text-sm text-gray-600 mb-3">
+          <i class="fas fa-star text-yellow-400 mr-1"></i>
+          <span>4.9分（128条评价）</span>
+        </div>
+        <div class="space-y-2 mb-4">
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">产妇伤口护理、月子餐制作</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">新生儿喂养、黄疸监测</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">24小时住家服务</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-orange-600 font-bold">¥12800/26天</span>
+          <button class="bg-orange-500 text-white py-1 px-3 rounded text-sm hover:bg-orange-600">
+            立即预约
+          </button>
+        </div>
+      </div>
+
+      <!-- 产后护理 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <img src="./images/产后上门护理.jpg" alt="产后护理" class="service-image mb-3">
+        <h3 class="text-lg font-bold text-orange-800 mb-1">产后上门护理</h3>
+        <div class="flex items-center text-sm text-gray-600 mb-3">
+          <i class="fas fa-star text-yellow-400 mr-1"></i>
+          <span>4.8分（96条评价）</span>
+        </div>
+        <div class="space-y-2 mb-4">
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">剖腹产伤口消毒、恶露观察</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">催乳师上门、母乳喂养指导</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">骨盆修复、腹直肌修复</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-orange-600 font-bold">¥398/次</span>
+          <button class="bg-orange-500 text-white py-1 px-3 rounded text-sm hover:bg-orange-600">
+            立即预约
+          </button>
+        </div>
+      </div>
+
+      <!-- 宝宝体检 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <img src="./images/宝宝上门护理.jpg" alt="宝宝体检" class="service-image mb-3">
+        <h3 class="text-lg font-bold text-orange-800 mb-1">宝宝上门体检</h3>
+        <div class="flex items-center text-sm text-gray-600 mb-3">
+          <i class="fas fa-star text-yellow-400 mr-1"></i>
+          <span>4.9分（78条评价）</span>
+        </div>
+        <div class="space-y-2 mb-4">
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">身高体重测量、生长曲线分析</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">听力、视力筛查</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check text-orange-600 mt-1 mr-2 text-xs"></i>
+            <p class="text-xs text-gray-600">儿科医生专业咨询</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-orange-600 font-bold">¥599/次</span>
+          <button class="bg-orange-500 text-white py-1 px-3 rounded text-sm hover:bg-orange-600">
+            立即预约
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 服务评价 -->
+    <div class="bg-white rounded-xl shadow p-5 mt-6">
+      <h2 class="text-lg font-bold text-orange-800 mb-4">用户真实评价</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="border rounded-lg p-3">
+          <div class="flex items-center mb-2">
+            <img src="./images/小橙子妈妈.jpg" alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+            <div>
+              <span class="text-sm font-medium">安安妈妈</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-600">月嫂张阿姨特别专业，照顾宝宝很细心，月子餐也做得很美味，还教了我很多育儿知识，强烈推荐！</p>
+          <p class="text-xs text-gray-500 mt-1">服务类型：金牌月嫂服务</p>
+        </div>
+        <div class="border rounded-lg p-3">
+          <div class="flex items-center mb-2">
+            <img src="./images/乐乐妈妈.jpg" alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+            <div>
+              <span class="text-sm font-medium">乐乐妈妈</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-600">产后护理师上门很及时，催乳手法专业，解决了我母乳喂养的难题，伤口护理也很细致，值得信赖～</p>
+          <p class="text-xs text-gray-500 mt-1">服务类型：产后上门护理</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

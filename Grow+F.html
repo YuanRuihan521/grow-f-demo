@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grow&Bloom-孕产育全周期AI助手</title>
+
+  <!-- Tailwind CSS CDN（开发/演示用） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome（图标） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- Tailwind 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FFE6EC',
+            secondary: '#10B981',
+            accent: '#F59E0B',
+            neutral: '#1F2937',
+            light: '#F9FAFB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto { content-visibility: auto; }
+      .card-hover { @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1; }
+      .section-padding { @apply py-12 px-4 sm:px-6 lg:px-8; }
+      .nav-link { @apply relative px-3 py-2 text-gray-700 hover:text-[#E68FAC] transition-colors duration-200; }
+      .nav-link::after { @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-[#E68FAC] transition-all duration-200; }
+      .nav-link:hover::after { @apply w-full; }
+      .text-primary-dark { color: #E68FAC; }
+      .border-primary-dark { border-color: #E68FAC; }
+
+      .submenu-container { @apply relative pb-2; @apply relative; }
+      .submenu { @apply absolute z-20 hidden bg-white shadow-lg rounded-lg p-3 w-64 left-0 mt-1 transform -translate-y-1 opacity-0 transition-all duration-300; }
+      .submenu a { @apply text-gray-600; }
+      .submenu a:hover { @apply bg-primary/30; }
+      .submenu-container:hover .submenu { @apply block translate-y-0 opacity-100; }
+    }
+  </style>
+
+
+
+  <style>
+    /* 推荐卡片悬停效果 */
+    #recommendations-container .bg-white:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* 详情页内容样式 */
+    .prose h2 { @apply text-xl font-bold mt-6 mb-3; }
+    .prose h3 { @apply font-bold mt-4 mb-2; }
+    .prose ul { @apply list-disc pl-5 space-y-1; }
+    .prose ol { @apply list-decimal pl-5 space-y-1; }
+    .prose table { @apply w-full border-collapse my-4; }
+    .prose th, .prose td { @apply border p-2; }
+    .prose details > summary { @apply cursor-pointer list-none; }
+    .prose details > summary::before { 
+      content: "▶ "; 
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .prose details[open] > summary::before { 
+      transform: rotate(90deg); 
+    }
+  </style>
+</head>
+
+<body class="bg-light text-neutral font-sans">
+
+  <!-- 导航栏 -->
+  <!-- 🌸 导航栏（带模式选择与AI动态提示搜索框） -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap items-center justify-between h-auto md:h-20 py-3 px-4 gap-3">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2">
+        <img src="./images/logo.jpg" alt="Logo" class="h-10 w-10 object-contain"/>
+        <span class="text-xl font-bold text-primary-dark">Grow+F</span>
+      </a>
+
+      <!-- 桌面端导航 -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#prepare" class="nav-link">备孕模式</a>
+        <a href="#pregnancy" class="nav-link">怀孕模式</a>
+        <a href="#parenting" class="nav-link">育儿模式</a>
+      </div>
+
+      <!-- 搜索区块（带AI动态提示） -->
+      <div class="flex items-center bg-white border border-gray-300 rounded-full shadow-sm overflow-hidden w-full md:w-auto max-w-md">
+        
+        <!-- 模式选择 -->
+        <select id="modeSelect" class="bg-primary/10 text-gray-700 text-sm px-3 py-2 border-r border-gray-300 outline-none hover:bg-primary/20 cursor-pointer">
+          <option>备孕模式</option>
+          <option>怀孕模式</option>
+          <option>育儿模式</option>
+          <option>爸爸同行</option>
+        </select>
+
+        <!-- 输入框 -->
+        <input id="aiSearchInput" type="text" placeholder="搜索你想了解的内容..."
+               class="flex-grow px-3 py-2 text-sm text-gray-700 focus:outline-none bg-transparent"/>
+
+        <!-- 照相机按钮 -->
+        <button class="px-3 py-2 hover:bg-gray-100 transition">
+          <i class="fas fa-camera text-gray-500 text-lg"></i>
+        </button>
+
+        <!-- 搜索按钮 -->
+        <button id="searchActionBtn" class="bg-primary text-primary-dark font-semibold px-4 py-2 hover:bg-primary/80 transition">
+          搜索
+        </button>
+      </div>
+
+      <!-- 登录按钮 -->
+      <button class="hidden md:block bg-primary text-primary-dark border border-primary-dark px-4 py-2 rounded-lg hover:bg-primary/80 transition-colors duration-200">
+        <i class="fas fa-user-circle mr-1"></i>登录/注册
+      </button>
+
+      <!-- 移动端菜单按钮 -->
+      <button class="md:hidden text-neutral text-xl" id="menuBtn" aria-label="菜单">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <div class="md:hidden hidden bg-white absolute w-full left-0 shadow-md" id="mobileMenu">
+      <div class="flex flex-col py-4 space-y-3">
+        <a href="#prepare" class="px-4 py-2 hover:bg-gray-100">备孕模式</a>
+        <a href="#pregnancy" class="px-4 py-2 hover:bg-gray-100">怀孕模式</a>
+        <a href="#parenting" class="px-4 py-2 hover:bg-gray-100">育儿模式</a>
+        <a href="dad-hub.html" class="px-4 py-2 hover:bg-gray-100">爸爸同行</a>
+        <button class="bg-primary text-white px-4 py-2 rounded-lg mx-4 hover:bg-primary/90">
+          <i class="fas fa-user-circle mr-1"></i>登录/注册
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 动态AI提示脚本 -->
+<script>
+  const aiSearchInput = document.getElementById('aiSearchInput');
+  const aiPrompts = [
+    "今日营养建议",
+    "备孕饮食方案",
+    "爸爸本周该做什么",
+    "孕期陪伴小贴士",
+    "宝宝成长报告",
+  ];
+
+  let promptIndex = 0;
+
+  function cyclePlaceholder() {
+    aiSearchInput.placeholder = "搜索：" + aiPrompts[promptIndex];
+    promptIndex = (promptIndex + 1) % aiPrompts.length;
+  }
+
+  // 初始提示
+  cyclePlaceholder();
+  // 每3秒更换一次
+  setInterval(cyclePlaceholder, 3000);
+
+
+  const modeSelect = document.getElementById('modeSelect');
+  const searchActionBtn = document.getElementById('searchActionBtn');
+
+  function handleGrowFSearch() {
+    const selectedMode = modeSelect ? modeSelect.value : '';
+    const keyword = aiSearchInput.value.trim();
+
+    if (selectedMode === '爸爸同行') {
+      if (keyword) {
+        localStorage.setItem('growf_prefill_question', keyword);
+        window.location.href = 'ai_chat.html';
+      } else {
+        window.location.href = 'dad-hub.html';
+      }
+      return;
+    }
+
+    if (keyword && /爸爸|准爸爸|新手爸爸/.test(keyword)) {
+      localStorage.setItem('growf_prefill_question', keyword);
+      window.location.href = 'ai_chat.html';
+      return;
+    }
+
+    if (keyword) {
+      localStorage.setItem('growf_prefill_question', keyword);
+      window.location.href = 'ai_chat.html';
+    }
+  }
+
+  if (searchActionBtn) {
+    searchActionBtn.addEventListener('click', handleGrowFSearch);
+  }
+
+  if (aiSearchInput) {
+    aiSearchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        handleGrowFSearch();
+      }
+    });
+  }
+</script>
+
+
+<!-- 🚀 调整后英雄区 -->
+<section class="bg-gradient-to-r from-primary/5 to-secondary/5 py-10 md:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+
+    <!-- 左侧（略缩） -->
+    <div class="w-full lg:w-1/5 text-center lg:text-left space-y-4">
+      <h1 class="text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-neutral">
+        全周期孕产育<span class="text-primary-dark">AI助手</span>
+      </h1>
+      <p class="text-gray-600 text-base md:text-lg">
+        育见新生，悦见自己
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-2">
+        <a href="ai_chat.html" class="inline-block bg-primary text-primary-dark border border-primary-dark px-4 py-2 rounded-lg hover:bg-primary/80 transition-all duration-300 shadow-md hover:shadow-lg">
+            开始体验 <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+        <button class="bg-white text-primary-dark border border-primary-dark px-4 py-2 rounded-lg hover:bg-primary/10 transition-all duration-300">
+          <i class="fas fa-play-circle mr-2"></i>观看演示
+        </button>
+      </div>
+    </div>
+
+    <!-- 中间（图片更大，占比更宽） -->
+    <div class="w-full lg:w-3/5 relative overflow-hidden rounded-2xl shadow-lg">
+      <div class="relative w-full aspect-video" id="carousel">
+        <!-- 三张图片（1600x900） -->
+        <img src="./images/image1.jpg" class="carousel-img absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-700">
+        <img src="./images/image2.jpg" class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+        <img src="./images/image3.jpg" class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+
+        <!-- 左右切换按钮 -->
+        <button id="prevBtn" class="absolute top-1/2 -translate-y-1/2 left-3 bg-white/80 text-neutral rounded-full p-2 shadow hover:bg-white transition">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="nextBtn" class="absolute top-1/2 -translate-y-1/2 right-3 bg-white/80 text-neutral rounded-full p-2 shadow hover:bg-white transition">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- 底部圆点导航 -->
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2">
+          <button class="dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition"></button>
+          <button class="dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition"></button>
+          <button class="dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition"></button>
+        </div>
+      </div>
+    </div>
+
+<!-- 英雄区右侧：加入爸爸模块后的核心功能区 -->
+<div class="right-section w-full lg:w-[360px] xl:w-[400px] p-4 sm:p-5 bg-white rounded-xl shadow-lg">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-xl font-bold text-gray-800">核心功能专区</h3>
+    <span class="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-600">新增爸爸入口</span>
+  </div>
+
+  <!-- 六大模块 -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+    <!-- 健康助手 -->
+    <a href="health-assistant.html" class="block text-center">
+      <div class="module-card p-3 rounded-lg bg-blue-50 border border-blue-100 hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white mx-auto mb-2">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <h4 class="font-bold text-blue-800 text-sm">健康助手</h4>
+      </div>
+    </a>
+
+    <!-- 爸爸同行 -->
+    <a href="dad-hub.html" class="block text-center">
+      <div class="module-card p-3 rounded-lg bg-sky-50 border border-sky-100 hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-white mx-auto mb-2">
+          <i class="fas fa-user-tie"></i>
+        </div>
+        <h4 class="font-bold text-sky-800 text-sm">爸爸同行</h4>
+      </div>
+    </a>
+
+    <!-- 变美日记 -->
+    <a href="beauty-diary.html" class="block text-center">
+      <div class="module-card p-3 rounded-lg bg-pink-50 border border-pink-100 hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white mx-auto mb-2">
+          <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+        <h4 class="font-bold text-pink-800 text-sm">变美日记</h4>
+      </div>
+    </a>
+
+    <!-- 心理导航 -->
+    <a href="mental-guide.html" class="block text-center">
+      <div class="module-card p-3 rounded-lg bg-purple-50 border border-purple-100 hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white mx-auto mb-2">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h4 class="font-bold text-purple-800 text-sm">心理导航</h4>
+      </div>
+    </a>
+
+    <!-- 职育规划 -->
+    <a href="career-plan.html" class="block text-center">
+      <div class="module-card p-3 rounded-lg bg-green-50 border border-green-100 hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white mx-auto mb-2">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h4 class="font-bold text-green-800 text-sm">职育规划</h4>
+      </div>
+    </a>
+
+    <!-- 暖翼上门 -->
+    <a href="home-service.html" class="block text-center">
+      <div class="module-card p-3 rounded-lg bg-orange-50 border border-orange-100 hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white mx-auto mb-2">
+          <i class="fas fa-house-user"></i>
+        </div>
+        <h4 class="font-bold text-orange-800 text-sm">暖翼上门</h4>
+      </div>
+    </a>
+  </div>
+  <!-- 下方其他功能区（微调大小） -->
+  <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+    <h4 class="font-bold text-gray-700 mb-3">其他功能</h4>
+    <div class="flex flex-wrap gap-2 text-sm">
+      <a href="#" class="bg-white px-3 py-2 rounded border">产前教育</a>
+      <a href="#" class="bg-white px-3 py-2 rounded border">产后康复</a>
+      <a href="#" class="bg-white px-3 py-2 rounded border">育儿咨询</a>
+      <a href="dad-hub.html" class="bg-white px-3 py-2 rounded border">爸爸清单</a>
+      <a href="#" class="text-blue-600 hover:underline px-1 py-2">更多功能→</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 🎠 轮播图逻辑 -->
+<script>
+  const imgs = document.querySelectorAll('#carousel .carousel-img');
+  const dots = document.querySelectorAll('#carousel .dot');
+  let index = 0;
+  let autoPlay;
+
+  function showImage(n) {
+    imgs.forEach((img, i) => {
+      img.style.opacity = (i === n) ? '1' : '0';
+      dots[i].classList.toggle('bg-white', i === n);
+      dots[i].classList.toggle('bg-white/70', i !== n);
+    });
+  }
+
+  function nextImage() {
+    index = (index + 1) % imgs.length;
+    showImage(index);
+  }
+  function prevImage() {
+    index = (index === 0) ? imgs.length - 1 : index - 1;
+    showImage(index);
+  }
+
+  function startAuto() {
+    autoPlay = setInterval(nextImage, 4000);
+  }
+  function stopAuto() {
+    clearInterval(autoPlay);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    nextImage(); stopAuto(); startAuto();
+  });
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    prevImage(); stopAuto(); startAuto();
+  });
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      index = i;
+      showImage(index);
+      stopAuto(); startAuto();
+    });
+  });
+
+  showImage(index);
+  startAuto();
+</script>
+
+
+
+
+<!--倒数第二个板块：小孕——你的孕育助手 -->
+<!-- 🌸 倒数第二个板块：小孕——你的孕育助手（带柔和花纹背景） -->
+<section id="ai-assistant" class="relative py-16 overflow-hidden">
+  <!-- 背景层 -->
+  <div class="absolute inset-0 bg-gradient-to-b from-pink-50 via-white to-pink-50"></div>
+  <div class="absolute inset-0 opacity-40 pointer-events-none">
+    <!-- SVG 花纹背景：柔和蓝色流线风 -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" class="w-full h-full">
+      <defs>
+        <linearGradient id="waveGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#A2D2FF" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#E0BBE4" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,300 C150,250 250,350 400,300 C550,250 650,350 800,300 L800,600 L0,600Z" fill="url(#waveGradient)"/>
+      <path d="M0,400 C200,350 300,450 500,400 C700,350 800,450 800,400 L800,600 L0,600Z" fill="url(#waveGradient)" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- 内容层 -->
+  <div class="relative container mx-auto px-6 text-center">
+    <!-- 主标题 -->
+    <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-2 drop-shadow-sm">
+      小孕——你的孕育助手
+    </h2>
+    <!-- 副标题 -->
+    <p class="text-gray-600 text-lg mb-12">
+      育见新生，悦见自己
+    </p>
+
+    <!-- 两个功能模块 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <!-- 模块1：立即记录 -->
+      <div class="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-8 hover:shadow-xl transition-all duration-300 relative z-10">
+      <div class="flex flex-col items-center space-y-4">
+      <div class="bg-primary/20 text-primary-dark rounded-full p-4">
+        <i class="fas fa-pen-nib text-2xl"></i>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 group-hover:text-primary-dark transition-colors">
+        立即记录
+      </h3>
+      <p class="text-gray-500 text-sm mb-2">
+        与AI对话，记录美好过程
+      </p>
+      <!-- 关键修改：将button改为a标签 + 添加href -->
+      <a href="ai_chat.html" class="bg-primary text-primary-dark border border-primary-dark px-6 py-2 rounded-lg hover:bg-primary/80 transition-all duration-300 shadow-sm hover:shadow-md">
+        开始记录 <i class="fas fa-arrow-right ml-2"></i>
+      </a>
+    </div>
+  </div>
+
+      <!-- 模块2：获取移动端 -->
+      <div class="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-8 hover:shadow-xl transition-all duration-300 relative z-10">
+        <div class="flex flex-col items-center space-y-4">
+          <div class="bg-secondary/20 text-secondary rounded-full p-4">
+            <i class="fas fa-mobile-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800 group-hover:text-secondary transition-colors">
+            获取移动端
+          </h3>
+          <p class="text-gray-500 text-sm mb-2">
+            更为方便快捷的 AI 助手
+          </p>
+          <button class="bg-secondary text-white px-6 py-2 rounded-lg hover:bg-secondary/90 transition-all duration-300 shadow-sm hover:shadow-md">
+            下载 App <i class="fas fa-download ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 三大模式专区：备孕 / 怀孕 / 育儿 -->
+<section id="prepare" class="section-padding bg-primary/20">
+  <div class="container mx-auto">
+    <h2 class="text-2xl font-bold text-primary-dark mb-2 flex items-center">
+      <i class="fas fa-seedling mr-2"></i> 备孕模式 · 为好孕打好底
+    </h2>
+    <p class="text-gray-600 mb-6 text-sm md:text-base">
+      从体检、饮食到心理调适，用一份清晰的路线图，帮你从容进入“好孕状态”。
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 卡片1：备孕体检 -->
+    <a href="prepare-check.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-primary/60 flex items-center justify-center mr-2">
+            <i class="fas fa-hospital-user text-primary-dark"></i>
+          </span>
+          孕前检查路线
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          一份按步骤展开的检查清单，包含基础体检、感染筛查和重点项目提醒。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· TORCH、甲功、血常规等关联项目梳理</li>
+          <li>· 支持记录夫妻双方检查时间与结果</li>
+          <li>· 超期未完成自动小提醒（预留）</li>
+        </ul>
+      </div>
+    </a>
+
+      <!-- 卡片2：备孕营养 -->
+    <a href="prepare-nutrition.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center mr-2">
+            <i class="fas fa-apple-whole text-emerald-500"></i>
+          </span>
+          营养 & 体重管理
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          根据 BMI 和作息，生成“轻负担”的备孕食谱和运动建议。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 日常三餐搭配参考 & 零食替代方案</li>
+          <li>· 维生素、叶酸等补充时间轴提示</li>
+          <li>· 每周体重变化趋势记录（预留）</li>
+        </ul>
+      </div>
+    </a>
+
+      <!-- 卡片3：备孕心理 -->
+    <a href="prepare-emotion.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center mr-2">
+            <i class="fas fa-face-smile-beam text-indigo-500"></i>
+          </span>
+          情绪 & 伴侣协同
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          帮你和伴侣一起看见情绪起伏，减少“一个人扛”的无力感。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 简易情绪打分 + 每周总结小卡片</li>
+          <li>· 伴侣视角的“支持计划”建议</li>
+          <li>· 互相写一句感谢的话（预留互动）</li>
+        </ul>
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+
+<section id="pregnancy" class="section-padding bg-white">
+  <div class="container mx-auto">
+    <h2 class="text-2xl font-bold text-primary-dark mb-2 flex items-center">
+      <i class="fas fa-baby-carriage mr-2"></i> 怀孕模式 · 温柔而有序的每一周
+    </h2>
+    <p class="text-gray-600 mb-6 text-sm md:text-base">
+      按孕周整合“要做什么、别忘了什么”和“可以先不纠结什么”，让信息不过载。
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 孕周任务清单 -->
+     <a href="pregnancy-tasks.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5 border border-primary/40">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-primary/60 flex items-center justify-center mr-2">
+            <i class="fas fa-list-check text-primary-dark"></i>
+          </span>
+          孕周任务清单
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          以 4 周为一个小阶段，帮你拆解产检、运动、饮食和注意事项。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 下次产检时间 & 项目提醒</li>
+          <li>· 本周“只需要记住三件事”提示卡</li>
+          <li>· 高危提示标签（如糖耐量异常等）</li>
+        </ul>
+      </div>
+    </a>
+
+      <!-- 胎动 & 睡眠 -->
+    <a href="pregnancy-tracking.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-sky-50 flex items-center justify-center mr-2">
+            <i class="fas fa-heart-pulse text-sky-500"></i>
+          </span>
+          胎动 & 睡眠记录
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          用非常简单的方式记录胎动和睡眠，系统自动给出趋势提示。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 胎动计数轻量打卡，生成可视化曲线</li>
+          <li>· 入睡时间 & 夜醒次数记录</li>
+          <li>· 异常情况高亮提醒“需要咨询医生”</li>
+        </ul>
+      </div>
+    </a>
+
+      <!-- 情绪 & 知识小卡 -->
+    <a href="pregnancy-knowledge.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-violet-50 flex items-center justify-center mr-2">
+            <i class="fas fa-lightbulb text-violet-500"></i>
+          </span>
+          当周知识小卡
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          每一周给你 3 条“靠谱小知识”，避免被碎片化信息吓到。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· “正常现象” vs “需要就医”的简易判别</li>
+          <li>· 与《心理导航》《健康助手》联动入口</li>
+          <li>· 支持一键收藏到“安心小本本”（预留）</li>
+        </ul>
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+
+
+<section id="parenting" class="section-padding bg-secondary/5">
+  <div class="container mx-auto">
+    <h2 class="text-2xl font-bold text-primary-dark mb-2 flex items-center">
+      <i class="fas fa-child-reaching mr-2"></i> 育儿模式 · 从新生儿到幼儿的温柔陪伴
+    </h2>
+    <p class="text-gray-600 mb-6 text-sm md:text-base">
+      以“月龄”为主线，把疫苗、辅食、睡眠和早教整合在一个视图里。
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 生长曲线 -->
+    <a href="growth-radar.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center mr-2">
+            <i class="fas fa-chart-line text-emerald-500"></i>
+          </span>
+          生长发育雷达
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          对标 WHO 标准曲线，给出“正常范围内”的安心提示。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 身高、体重、头围可视化折线图</li>
+          <li>· 连续偏离时给出“建议咨询儿保科”</li>
+          <li>· 与「暖翼上门」宝宝体检联动入口</li>
+        </ul>
+      </div>
+    </a>
+
+      <!-- 日常照护 -->
+     <a href="feeding-care.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center mr-2">
+            <i class="fas fa-bowl-rice text-amber-500"></i>
+          </span>
+          辅食 & 日常照护
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          按月龄自动适配“能吃什么、怎么吃”和“作息参考表”。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 一周辅食规划小卡片 + 购物清单</li>
+          <li>· 不同阶段的作息推荐时间段</li>
+          <li>· 常见问题：便秘、过敏、厌奶处理建议</li>
+        </ul>
+      </div>
+    </a>
+
+      <!-- 父母充电 -->
+     <a href="parent-energy.html" class="block">
+      <div class="bg-white rounded-xl shadow card-hover p-5">
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+          <span class="w-8 h-8 rounded-full bg-sky-50 flex items-center justify-center mr-2">
+            <i class="fas fa-hands-holding-child text-sky-500"></i>
+          </span>
+          父母能量补给站
+        </h3>
+        <p class="text-sm text-gray-600 mb-3">
+          不只是“怎么带娃”，也关心“你今天累不累、有没有被理解”。
+        </p>
+        <ul class="text-xs text-gray-600 space-y-1">
+          <li>· 每天 10 秒「情绪打卡」</li>
+          <li>· 与《心理导航》互助社群打通</li>
+          <li>· 一键呼叫「官方客服/AI 助手」入口</li>
+        </ul>
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 个性化推荐 · AI为您精选 -->
+<div class="max-w-7xl mx-auto px-6 py-12">
+  <h2 class="text-2xl font-bold text-center mb-8 text-primary-dark">个性化推荐 · AI为您精选</h2>
+  
+  <!-- 推荐卡片容器 -->
+  <div id="recommendations-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+    <!-- 卡片将通过JavaScript动态生成 -->
+  </div>
+</div>
+
+<!-- 引入推荐数据和逻辑 -->
+<script src="./recommendations.js"></script>
+<script>
+// 动态加载推荐模块
+document.addEventListener('DOMContentLoaded', function() {
+  const container = document.getElementById('recommendations-container');
+  
+  // 从20个推荐项中随机选择10个
+  const shuffled = [...RECOMMENDATIONS].sort(() => 0.5 - Math.random());
+  const selected = shuffled.slice(0, 10);
+  
+  // 生成卡片HTML
+  selected.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300';
+    card.innerHTML = `
+      <div class="relative">
+        <img src="${item.image}" alt="${item.title}" class="w-full h-40 object-cover">
+        <div class="absolute top-2 right-2 bg-primary/90 text-white text-xs px-2 py-1 rounded">
+          ${item.category}
+        </div>
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-gray-800 mb-2">${item.title}</h3>
+        <p class="text-gray-600 text-sm mb-3">${item.description}</p>
+        <button onclick="showDetail('${item.id}')" 
+                class="text-primary-dark font-medium text-sm hover:text-primary transition-colors">
+          查看详情 →
+        </button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+});
+
+// 显示详情页函数
+function showDetail(id) {
+  const item = RECOMMENDATIONS.find(rec => rec.id === id);
+  if (!item) return;
+  
+  // 创建模态框
+  const modal = document.createElement('div');
+  modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+  modal.innerHTML = `
+    <div class="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-4">
+          <h2 class="text-2xl font-bold text-primary-dark">${item.title}</h2>
+          <button onclick="this.closest('.fixed').remove()" 
+                  class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+        </div>
+        <div class="prose max-w-none">
+          ${item.content}
+        </div>
+        <div class="mt-6 text-right">
+          <button onclick="this.closest('.fixed').remove()" 
+                  class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90">
+            关闭
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+</script>
+
+
+
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral text-white py-12">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fas fa-seedling text-primary-dark mr-2"></i>Grow+F
+          </h3>
+          <p class="text-gray-300">全周期孕产育AI助手，陪伴您每一步的成长与绽放。</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">服务模式</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#prepare" class="hover:text-primary transition-colors">备孕模式</a></li>
+            <li><a href="#pregnancy" class="hover:text-primary transition-colors">怀孕模式</a></li>
+            <li><a href="#parenting" class="hover:text-primary transition-colors">育儿模式</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">关于我们</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#" class="hover:text-primary transition-colors">品牌故事</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">团队介绍</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">关注我们</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-300 hover:text-primary transition-colors text-xl"><i class="fab fa-weixin"></i></a>
+            <a href="#" class="text-gray-300 hover:text-primary transition-colors text-xl"><i class="fab fa-weibo"></i></a>
+            <a href="#" class="text-gray-300 hover:text-primary transition-colors text-xl"><i class="fab fa-douyin"></i></a>
+            <a href="#" class="text-gray-300 hover:text-primary transition-colors text-xl"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>© 2025 Grow&Bloom. 保留所有权利。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript：交互逻辑 -->
+<!-- 固定侧边栏：放在 </footer> 后，<script> 前 -->
+<div id="fixedSidebar"
+     class="fixed right-3 top-1/2 -translate-y-1/2 z-50"
+     aria-label="侧边快捷栏">
+  <a href="#消息" class="sidebar-btn" title="消息">
+    <i class="fas fa-comment-dots"></i>
+    <span class="sidebar-label">消息</span>
+  </a>
+
+  <a href="#助手" class="sidebar-btn" title="智能助手">
+    <i class="fas fa-comments"></i>
+    <span class="sidebar-label">助手</span>
+  </a>
+
+  <a href="#客服" class="sidebar-btn" title="官方客服">
+    <i class="fas fa-headset"></i>
+    <span class="sidebar-label">客服</span>
+  </a>
+
+  <a href="#调研" class="sidebar-btn" title="用户调研">
+    <i class="fas fa-clipboard-check"></i>
+    <span class="sidebar-label">调研</span>
+  </a>
+
+  <a href="javascript:void(0)" id="scrollTopBtn" class="sidebar-btn hidden" title="回到顶部">
+    <i class="fas fa-arrow-up"></i>
+    <span class="sidebar-label">顶部</span>
+  </a>
+</div>
+
+<style>
+  /* 容器宽度（更窄）*/
+  #fixedSidebar {
+    width: 48px;
+    right: 12px; /* 离右边距离，可调 */
+    transform: translateY(-50%);
+  }
+
+  /* 每个可点击块：垂直布局，图标在上，文字在下（文字极小） */
+  .sidebar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 46px;            /* 比 h-14 更紧凑 */
+    color: #374151;         /* gray-700 */
+    background: transparent;
+    border-top: 1px solid #f3f4f6; /* gray-100 */
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    transition: background-color .22s ease, box-shadow .22s ease, transform .12s ease;
+    font-size: 10px;        /* 文字更小 */
+    padding: 0;
+  }
+
+  /* 去掉第一项上方边线 */
+  #fixedSidebar .sidebar-btn:first-child {
+    border-top: none;
+  }
+
+  /* 图标尺寸 */
+  .sidebar-btn i {
+    font-size: 14px; /* icon 比文字大一点但不夸张 */
+    line-height: 1;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* 文字（放在图标下） */
+  .sidebar-label {
+    display: block;
+    font-size: 10px;
+    color: #6b7280; /* gray-500 */
+    line-height: 1;
+    letter-spacing: .2px;
+  }
+
+  /* 悬停：显示浅色背景 + 分块阴影（你要的“分块阴影背景”感觉）*/
+  .sidebar-btn:hover {
+    background: #fff0f6;              /* 浅粉色背景（非常轻） */
+    box-shadow: 0 6px 16px rgba(197, 84, 150, 0.08);
+    transform: translateX(-2px);
+    color: #b91c52; /* 选中颜色偏粉 */
+  }
+
+  /* 选中态（点击后保留） */
+  .sidebar-btn.active {
+    background: linear-gradient(135deg, #ffeaf3 0%, #ffd9e8 100%);
+    box-shadow: inset 0 0 10px rgba(255, 192, 203, 0.35), 0 6px 18px rgba(197,84,150,0.08);
+    color: #c2185b;
+  }
+
+  /* 悬停右侧提示（用元素而非伪元素，避免与 @apply 冲突） */
+  .sidebar-btn .tooltip {
+    display: none;
+  }
+
+  .sidebar-btn:hover .tooltip {
+    display: block;
+  }
+
+  /* 也给一个 CSS tooltip（如果仍希望悬浮文本） */
+  .sidebar-btn::after {
+    content: attr(title);
+    position: absolute;
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: #374151;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    transform-origin: right center;
+  }
+  .sidebar-btn:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* 顶部按钮默认隐藏，在小屏可以隐藏整个侧栏 */
+  @media (max-width: 768px) {
+    #fixedSidebar { display: none !important; }
+  }
+</style>
+
+<script>
+  // 回到顶部按钮逻辑：仅在滚动超过100px时显示
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      scrollTopBtn.classList.remove('hidden');
+    } else {
+      scrollTopBtn.classList.add('hidden');
+    }
+  });
+
+  // 点击回到顶部
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 点击激活样式（整块）
+  const sidebarButtons = document.querySelectorAll('#fixedSidebar .sidebar-btn');
+  sidebarButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // 保证点击不会因为 href 导航跳开时闪动，我们仍设置 active（如果是外链，页面会跳转）
+      sidebarButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+
+
+
+  <script>
+    // 移动端菜单切换
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // 平滑滚动（锚点）
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        e.preventDefault();
+        const targetElement = document.querySelector(href);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+        }
+      });
+    });
+
+    // 滚动时导航栏阴影微调
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (!header) return;
+      if (window.scrollY > 50) {
+        header.classList.add('shadow');
+      } else {
+        header.classList.remove('shadow');
+      }
+    });
+  </script>
+</body>
+</html>

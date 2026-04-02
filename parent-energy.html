@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>父母能量补给站 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <!-- 顶部 -->
+  <header class="flex items-center justify-between mb-6">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+        <i class="fas fa-mug-hot text-blue-500 text-xl"></i>
+      </div>
+      <div>
+        <p class="text-xs text-blue-600 font-semibold">育儿模式</p>
+        <h1 class="text-xl md:text-2xl font-bold text-gray-800">父母能量补给站</h1>
+        <p class="text-gray-500 text-sm">
+          不只是“怎么带娃”，也关心你今天累不累、有没有被看见和理解。
+        </p>
+      </div>
+    </div>
+    <a href="Grow+F.html"
+       class="text-sm text-gray-500 hover:text-blue-500 flex items-center">
+      <i class="fas fa-arrow-left mr-1"></i> 返回首页
+    </a>
+  </header>
+
+  <!-- 今日能量打卡 -->
+  <section class="bg-white rounded-xl shadow-sm p-5 mb-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+          <i class="fas fa-battery-half text-blue-500 mr-2"></i> 今日能量打卡
+        </h2>
+        <p class="text-sm text-gray-600">
+          选一个最贴近你今天状态的选项，系统会给你一条对应的小提醒。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button data-energy="full"
+                class="energy-btn px-3 py-2 rounded-full bg-green-100 text-green-700 text-sm flex items-center">
+          <i class="fas fa-battery-full mr-1"></i> 状态不错
+        </button>
+        <button data-energy="mid"
+                class="energy-btn px-3 py-2 rounded-full bg-amber-100 text-amber-700 text-sm flex items-center">
+          <i class="fas fa-battery-half mr-1"></i> 还撑得住
+        </button>
+        <button data-energy="low"
+                class="energy-btn px-3 py-2 rounded-full bg-rose-100 text-rose-700 text-sm flex items-center">
+          <i class="fas fa-battery-quarter mr-1"></i> 非常耗电
+        </button>
+      </div>
+    </div>
+    <div id="energyResult" class="mt-3 text-sm text-gray-700">
+      今天还没有记录能量状态。
+    </div>
+    <p class="mt-2 text-xs text-gray-400">
+      记录结果只保存在你当前浏览器，是给你自己看的“小仪表盘”，不是绩效打分。
+    </p>
+  </section>
+
+  <!-- 主体 -->
+  <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- 左：3 分钟自我充电 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 lg:col-span-2 text-sm text-gray-700">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+        <i class="fas fa-stopwatch text-blue-500 mr-2"></i> 3 分钟自我充电
+      </h2>
+      <p class="text-sm text-gray-600 mb-3">
+        不是一定要有整块的“自由时间”，有时候只是给自己 3 分钟，做一件真正只属于你的小事。
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <h3 class="font-semibold mb-2">身体放松</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>做 5 次深呼吸：吸气数到 4，屏住 2 秒，呼气数到 6。</li>
+            <li>轻轻活动脖子、肩膀和手腕，释放一天的僵硬。</li>
+            <li>站起来喝一杯温水，顺便远离屏幕几分钟。</li>
+          </ul>
+        </div>
+        <div class="bg-purple-50 rounded-lg p-4">
+          <h3 class="font-semibold mb-2">情绪安放</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>在心里对自己说一句：“我已经做得够好了”。</li>
+            <li>在纸上写下此刻最让你烦的 1 件事情，再写下 1 件值得感激的小事。</li>
+            <li>给自己一个“允许暂停”的许可：哪怕 3 分钟什么也不做。 </li>
+          </ul>
+        </div>
+        <div class="bg-green-50 rounded-lg p-4">
+          <h3 class="font-semibold mb-2">关系修复</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>给伴侣或家人发一句感谢的信息，不需要长篇大论。</li>
+            <li>对宝宝说一句“谢谢你今天陪我”，哪怕他还听不懂。</li>
+            <li>如果刚刚和谁有不愉快，可以先约定稍后再聊，而不是立刻争个输赢。 </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右：给照护者的小清单 -->
+    <aside class="space-y-6 text-sm text-gray-700">
+      <section class="bg-white rounded-xl shadow-sm p-5">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-list-ul text-blue-500 mr-2"></i> 给自己的今日小任务
+        </h2>
+        <p id="taskText" class="mb-3">
+          点击下面的按钮，随机抽取一个“只为自己”的小任务。
+        </p>
+        <button id="drawTask"
+                class="w-full bg-blue-500 hover:bg-blue-600 text-white rounded-lg py-2 text-sm font-medium">
+          抽取一个小任务
+        </button>
+      </section>
+
+      <section class="bg-white rounded-xl shadow-sm p-5">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-people-roof text-blue-500 mr-2"></i> 分工与求助提示
+        </h2>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>照顾宝宝是一项“多人项目”，不是某一个人的单独职责。</li>
+          <li>把“帮我一下”换成更具体的请求，比如“今晚你能帮我洗一次奶瓶吗？”。</li>
+          <li>如果长期感到极度疲惫、睡眠严重受影响，可以考虑与家人商量外部帮助（老人、保姆、月嫂等）。</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+  const energyResult = document.getElementById("energyResult");
+  const energyBtns = document.querySelectorAll(".energy-btn");
+  const energyKey = "parent_energy_today";
+
+  const energyText = {
+    full: '今天的状态：<span class="text-green-600 font-medium">状态不错</span>。可以奖励自己一点点“不必高效”的时间，比如慢慢喝完一杯水，或多抱抱宝宝单纯享受当下。',
+    mid: '今天的状态：<span class="text-amber-600 font-medium">还撑得住</span>。试着给自己留出 10 分钟小空档，哪怕只是发呆，也是在充电。',
+    low: '今天的状态：<span class="text-rose-600 font-medium">非常耗电</span>。这不代表你做得不好，只说明你真的很需要帮助，可以考虑把一部分任务交给别人。'
+  };
+
+  function renderEnergy() {
+    const raw = localStorage.getItem(energyKey);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      if (energyText[data.state]) {
+        energyResult.innerHTML = energyText[data.state] +
+          '<span class="block text-xs text-gray-400 mt-1">（记录于 ' + data.date + '）</span>';
+      }
+    } catch (e) {}
+  }
+
+  energyBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const state = btn.getAttribute("data-energy");
+      const today = new Date().toISOString().slice(0, 10);
+      localStorage.setItem(energyKey, JSON.stringify({ state, date: today }));
+      renderEnergy();
+    });
+  });
+
+  renderEnergy();
+
+  // 随机小任务
+  const tasks = [
+    "今天睡前给自己敷一片面膜，或者好好洗个头、吹干头发。",
+    "拿出 5 分钟整理一个小角落（书桌、床头柜），给自己一点“可控感”。",
+    "给一个很久没联系但很信任的朋友发一条问候消息。",
+    "关掉手机通知 15 分钟，只做一件你自己想做的事情。",
+    "写下三件最近让你感到骄傲的小事，即使再小也算。",
+    "让自己今天至少有一顿饭是坐着、慢慢吃完的。",
+    "和伴侣认真说一句“谢谢你最近的付出”，不夹带任何抱怨。"
+  ];
+
+  const taskText = document.getElementById("taskText");
+  const drawTask = document.getElementById("drawTask");
+
+  drawTask.addEventListener("click", () => {
+    const idx = Math.floor(Math.random() * tasks.length);
+    taskText.textContent = "今天的小任务是： " + tasks[idx];
+  });
+</script>
+</body>
+</html>

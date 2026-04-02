@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>变美日记 - 孕期产后精致管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet"
+        href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    body { background:#fdf2f8; color:#374151; }
+    .container { max-width: 1200px; margin:0 auto; padding:24px 16px; }
+
+    .page-header { margin-bottom:24px; }
+    .page-title { font-size:24px; font-weight:700; color:#9d174d; display:flex; align-items:center; }
+    .page-title i { margin-right:8px; }
+    .page-sub { margin-top:6px; color:#6b7280; font-size:14px; }
+
+    .grid { display:grid; gap:16px; }
+    .grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .grid-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+    @media (max-width:900px){
+      .grid-3, .grid-2 { grid-template-columns:1fr; }
+      .layout-main { grid-template-columns:1fr; }
+    }
+
+    .card {
+      background:#ffffff;
+      border-radius:16px;
+      box-shadow:0 8px 24px rgba(255,182,193,0.25);
+      padding:18px 18px 20px;
+      transition: all .25s ease;
+    }
+    .card:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(219,39,119,0.18); }
+
+    .card-title {
+      font-size:16px;
+      font-weight:600;
+      color:#9f1239;
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+    }
+    .card-title i { margin-right:6px; }
+
+    .tag {
+      display:inline-flex;
+      align-items:center;
+      padding:2px 8px;
+      border-radius:999px;
+      font-size:11px;
+      margin-right:6px;
+    }
+    .tag-green { background:#dcfce7; color:#15803d; }
+    .tag-pink { background:#fce7f3; color:#be185d; }
+    .tag-yellow { background:#fef9c3; color:#92400e; }
+
+    .kpi-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .kpi {
+      flex:1 1 140px;
+      background:#fff1f2;
+      border-radius:12px;
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .kpi-label { font-size:12px; color:#9f1239; }
+    .kpi-value { font-weight:700; color:#9d174d; font-size:16px; }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      padding:6px 16px;
+      font-size:13px;
+      cursor:pointer;
+      border:none;
+      outline:none;
+      transition:all .2s ease;
+      background:#f9a8d4;
+      color:#9d174d;
+    }
+    .btn:hover { background:#f472b6; color:#fff; }
+    .btn-ghost {
+      background:#fff;
+      color:#9d174d;
+      border:1px solid #fecdd3;
+    }
+    .btn-ghost:hover {
+      background:#ffe4e6;
+    }
+
+    .select, .input, textarea {
+      width:100%;
+      border-radius:10px;
+      border:1px solid #e5e7eb;
+      padding:6px 10px;
+      font-size:13px;
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease;
+      background:#fff;
+    }
+    .select:focus, .input:focus, textarea:focus {
+      border-color:#f97393;
+      box-shadow:0 0 0 2px rgba(244,114,182,0.25);
+    }
+    textarea { resize:vertical; min-height:80px; }
+
+    .badge {
+      display:inline-flex;
+      align-items:center;
+      padding:2px 8px;
+      border-radius:999px;
+      font-size:10px;
+      background:#fee2e2;
+      color:#b91c1c;
+      margin-left:6px;
+    }
+
+    .layout-main { display:grid; grid-template-columns: minmax(0,2fr) minmax(260px,1fr); gap:16px; margin-top:18px; }
+
+    .diary-item {
+      display:flex;
+      align-items:flex-start;
+      padding:10px 0;
+      border-bottom:1px dashed #f9a8d4;
+    }
+    .diary-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:#fecdd3;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      margin-right:10px;
+      color:#9d174d;
+    }
+    .diary-meta { font-size:11px; color:#9ca3af; margin-top:4px; }
+    .diary-tags { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; }
+    .chip {
+      padding:2px 8px;
+      border-radius:999px;
+      font-size:10px;
+      background:#fef2f2;
+      color:#b91c1c;
+    }
+
+    .timeline {
+      margin-top:8px;
+      font-size:11px;
+      color:#6b7280;
+    }
+    .timeline span {
+      margin-right:12px;
+      display:inline-flex;
+      align-items:center;
+    }
+    .timeline span i { margin-right:4px; }
+
+    .tip {
+      font-size:12px;
+      color:#6b7280;
+      margin-top:6px;
+    }
+
+    .small-title {
+      font-size:13px;
+      font-weight:600;
+      color:#9f1239;
+      margin-bottom:6px;
+    }
+
+    .habit-list { list-style:none; font-size:12px; color:#4b5563; }
+    .habit-list li { display:flex; align-items:center; margin-bottom:4px; }
+    .habit-list li i { margin-right:6px; }
+
+    .progress-bar {
+      height:8px;
+      border-radius:999px;
+      background:#fee2e2;
+      overflow:hidden;
+    }
+    .progress-inner {
+      height:100%;
+      background:linear-gradient(90deg,#fb7185,#f97316);
+      width:60%;
+    }
+
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      padding:2px 8px;
+      border-radius:999px;
+      font-size:11px;
+      margin-right:6px;
+      background:#fef2ff;
+      color:#86198f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部标题 + 概览 -->
+    <header class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-sparkles"></i>
+        变美日记
+      </h1>
+      <p class="page-sub">孕期不将就，产后更精致，用数据和记录看见自己的改变。</p>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">本周坚持护肤天数</div>
+            <div class="kpi-value" id="kpi-skin">4/7</div>
+          </div>
+          <i class="fas fa-leaf text-pink-500"></i>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">产后体重变化</div>
+            <div class="kpi-value">-3.2 kg</div>
+          </div>
+          <i class="fas fa-weight text-rose-500"></i>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">本月完成日记</div>
+            <div class="kpi-value" id="kpi-count">6 篇</div>
+          </div>
+          <i class="fas fa-book-heart text-pink-500"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- 三大功能卡片 -->
+    <section class="grid grid-3">
+      <!-- 孕期安全护肤 -->
+      <article class="card">
+        <h2 class="card-title">
+          <i class="fas fa-droplet"></i> 孕期安全护肤
+        </h2>
+        <p style="font-size:13px; color:#6b7280; margin-bottom:8px;">
+          按成分筛选护肤品，一眼看出“能用/慎用/避雷”。
+        </p>
+        <div style="margin-bottom:10px;">
+          <span class="tag tag-green"><i class="fas fa-check-circle" style="margin-right:4px;"></i>推荐成分</span>
+          <span class="tag tag-pink"><i class="fas fa-triangle-exclamation" style="margin-right:4px;"></i>避雷成分</span>
+        </div>
+        <ul class="habit-list" style="margin-top:6px;">
+          <li><i class="fas fa-check text-green-500"></i> 积雪草、维生素E、透明质酸、神经酰胺</li>
+          <li><i class="fas fa-xmark text-rose-500"></i> 维A醇、水杨酸（高浓度）、氢醌</li>
+          <li><i class="fas fa-circle-info text-pink-500"></i> 每次护肤前，先在这里打勾“成分已确认”</li>
+        </ul>
+        <button class="btn-ghost btn" style="margin-top:10px;">
+          <i class="fas fa-wand-magic-sparkles" style="margin-right:6px;"></i> 护肤品成分小助手（预留）
+        </button>
+      </article>
+
+      <!-- 妊娠纹防护方案 -->
+      <article class="card">
+        <h2 class="card-title">
+          <i class="fas fa-wave-square"></i> 妊娠纹防护方案
+        </h2>
+        <div class="progress-bar" style="margin:6px 0 10px;">
+          <div class="progress-inner" id="stretch-progress"></div>
+        </div>
+        <p class="tip">目前已完成妊娠纹护理计划的 <strong>60%</strong>～ 继续坚持会更明显。</p>
+        <div style="margin-top:10px; font-size:13px;">
+          <div style="display:flex; align-items:center; margin-bottom:4px;">
+            <span class="tag tag-yellow" style="margin-right:6px;">步骤 01</span>
+            <span>温水清洁腹部、大腿、臀部</span>
+          </div>
+          <div style="display:flex; align-items:center; margin-bottom:4px;">
+            <span class="tag tag-yellow" style="margin-right:6px;">步骤 02</span>
+            <span>涂抹妊娠纹油，打圈按摩 3 分钟</span>
+          </div>
+          <div style="display:flex; align-items:center; margin-bottom:4px;">
+            <span class="tag tag-yellow" style="margin-right:6px;">步骤 03</span>
+            <span>叠加妊娠纹霜，厚敷并轻拍吸收</span>
+          </div>
+        </div>
+        <p class="tip">
+          建议从 <b>孕 12 周</b> 开始坚持护理，每天 1-2 次，本模块可以帮你打卡记录。
+        </p>
+      </article>
+
+      <!-- 产后身材恢复 -->
+      <article class="card">
+        <h2 class="card-title">
+          <i class="fas fa-person-running"></i> 产后精致恢复
+        </h2>
+        <label class="small-title" for="phase-select">当前阶段</label>
+        <select id="phase-select" class="select" style="margin-bottom:8px;">
+          <option value="1">产后 1 个月 · 以修复为主</option>
+          <option value="3">产后 3 个月 · 温和塑形</option>
+          <option value="6">产后 6 个月 · 系统训练</option>
+        </select>
+
+        <div id="plan-cards" style="margin-top:6px;">
+          <!-- JS 中动态切换文案 -->
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; margin-bottom:6px; font-size:12px;">
+            <strong>盆底肌修复</strong><br>
+            凯格尔运动，每天 3 组 × 15 次，排尿时不要练。
+          </div>
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; margin-bottom:6px; font-size:12px;">
+            <strong>腹直肌修复</strong><br>
+            呼吸训练 + 深层腹肌激活，每天 10–15 分钟。
+          </div>
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; font-size:12px;">
+            <strong>体态调整</strong><br>
+            靠墙站立、肩颈拉伸，改善含胸驼背。
+          </div>
+        </div>
+
+        <button class="btn" style="width:100%; margin-top:10px;">
+          <i class="fas fa-wand-magic-sparkles" style="margin-right:6px;"></i> 一键生成当周恢复清单（预留）
+        </button>
+      </article>
+    </section>
+
+    <!-- 主体布局：左 日记 / 右 工具 -->
+    <section class="layout-main">
+      <!-- 左侧：日记列表 + 新增日记 -->
+      <div class="card" style="background:#fff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="display:flex; align-items:center;">
+            <h2 class="card-title" style="margin-bottom:0;">
+              <i class="fas fa-book-open"></i> 我的变美日记
+            </h2>
+            <span class="badge">支持本地临时保存</span>
+          </div>
+          <button class="btn-ghost btn" id="new-entry-btn">
+            <i class="fas fa-plus" style="margin-right:4px;"></i> 新增日记
+          </button>
+        </div>
+        <p class="tip">记录皮肤、身材、心情的小变化，哪怕只有一句话，也是向前一步。</p>
+
+        <!-- 日记表单（默认收起） -->
+        <div id="diary-form" style="margin-top:10px; display:none;">
+          <div class="grid grid-2" style="margin-bottom:8px; gap:10px;">
+            <div>
+              <label class="small-title" for="form-date">日期</label>
+              <input id="form-date" type="date" class="input">
+            </div>
+            <div>
+              <label class="small-title" for="form-type">类型</label>
+              <select id="form-type" class="select">
+                <option value="skin">皮肤状态</option>
+                <option value="body">身材/体重</option>
+                <option value="mood">心情记事</option>
+              </select>
+            </div>
+          </div>
+          <label class="small-title" for="form-title">标题</label>
+          <input id="form-title" class="input" placeholder="例：产后 3 个月：皮肤状态回升了一点点～">
+          <label class="small-title" for="form-content" style="margin-top:6px; display:block;">内容</label>
+          <textarea id="form-content" placeholder="今天做了什么护理 / 运动？有什么小小的变化或感受？"></textarea>
+          <div style="display:flex; justify-content:flex-end; margin-top:8px; gap:8px;">
+            <button type="button" class="btn-ghost btn" id="cancel-btn">取消</button>
+            <button type="button" class="btn" id="save-btn">保存到本页</button>
+          </div>
+        </div>
+
+        <!-- 日记列表 -->
+        <div id="diary-list" style="margin-top:12px;">
+          <!-- 示例日记 1 -->
+          <div class="diary-item">
+            <div class="diary-avatar">
+              <i class="fas fa-face-smile"></i>
+            </div>
+            <div>
+              <div style="font-size:13px; font-weight:600;">
+                产后 3 个月：皮肤状态回升了一点点
+              </div>
+              <div class="diary-meta">2024-05-12 · 皮肤状态 · 晚间护理完成 ✅</div>
+              <p style="font-size:12px; color:#4b5563; margin-top:4px;">
+                这周坚持用了保湿面霜和身体乳，干纹明显少了。腹直肌分离从 3 指缩到 1 指，
+                虽然还没恢复到怀孕前，但已经在路上啦～
+              </p>
+              <div class="diary-tags">
+                <span class="chip">#保湿打卡</span>
+                <span class="chip">#妊娠纹护理</span>
+                <span class="chip">#体态调整</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 示例日记 2 -->
+          <div class="diary-item">
+            <div class="diary-avatar">
+              <i class="fas fa-moon-stars"></i>
+            </div>
+            <div>
+              <div style="font-size:13px; font-weight:600;">
+                怀孕 28 周：浮肿缓解 & 心情变好
+              </div>
+              <div class="diary-meta">2024-03-20 · 心情记事 · 睡前拉伸完成 ✅</div>
+              <p style="font-size:12px; color:#4b5563; margin-top:4px;">
+                今天开始睡前抬腿 15 分钟，脚踝没那么肿了。听了一会儿胎教音乐，
+                感觉宝宝也很安静。原本的焦虑少了一点点。
+              </p>
+              <div class="diary-tags">
+                <span class="chip">#睡前仪式感</span>
+                <span class="chip">#胎教音乐</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:10px; font-size:12px; color:#9ca3af;">
+          浏览器不会把内容上传到服务器，只是临时保存在当前页面。
+        </div>
+      </div>
+
+      <!-- 右侧：小工具区 -->
+      <aside>
+        <!-- 今日小目标 -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:6px;">
+            <i class="fas fa-bullseye-pointer"></i> 今日小目标
+          </h3>
+          <ul class="habit-list">
+            <li><i class="fas fa-check-circle text-green-500"></i> 晚上 11 点前睡觉</li>
+            <li><i class="fas fa-check-circle text-green-500"></i> 至少喝满 1500ml 温水</li>
+            <li><i class="fas fa-check-circle text-green-500"></i> 进行 10 分钟肩颈拉伸</li>
+            <li><i class="fas fa-check-circle text-green-500"></i> 睡前卸妆 + 基础三步护肤</li>
+          </ul>
+          <p class="tip">完成后可以在日记里写一句“今日小结”，给自己一个小小肯定。</p>
+        </div>
+
+        <!-- 孕期/产后时间轴 -->
+        <div class="card" style="margin-top:12px;">
+          <h3 class="card-title" style="margin-bottom:6px;">
+            <i class="fas fa-timeline"></i> 时间轴 & 阶段
+          </h3>
+          <div class="timeline">
+            <span><i class="fas fa-calendar-day"></i> 当前阶段：孕中期 / 产后早期（可根据实际调整）</span>
+            <span><i class="fas fa-star"></i> 建议重点：睡眠质量 & 心情稳定</span>
+          </div>
+          <div style="margin-top:10px;">
+            <div class="small-title">关注维度</div>
+            <div style="margin-bottom:4px;">
+              <span class="pill"><i class="fas fa-heart" style="margin-right:4px;"></i> 皮肤光泽</span>
+              <span class="pill"><i class="fas fa-ruler-vertical" style="margin-right:4px;"></i> 围度变化</span>
+              <span class="pill"><i class="fas fa-face-smile-beam" style="margin-right:4px;"></i> 每日心情</span>
+            </div>
+            <p class="tip">可以把这三项当作你的“变美仪表盘”，每周回顾一次变化。</p>
+          </div>
+        </div>
+
+        <!-- 温馨提示 -->
+        <div class="card" style="margin-top:12px;">
+          <h3 class="card-title" style="margin-bottom:6px;">
+            <i class="fas fa-circle-exclamation"></i> 温馨提示
+          </h3>
+          <p class="tip">
+            怀孕和产后阶段，更重要的是“稳定”和“舒适”，不要和滤镜里的身材做比较。
+            让这本变美日记记录的是“真实的自己”，而不是“完美模板”。
+          </p>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <script>
+    // 简单的“新增日记”本地功能
+    const newBtn = document.getElementById('new-entry-btn');
+    const form = document.getElementById('diary-form');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const saveBtn = document.getElementById('save-btn');
+    const list = document.getElementById('diary-list');
+
+    newBtn.addEventListener('click', () => {
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    });
+    cancelBtn.addEventListener('click', () => {
+      form.style.display = 'none';
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const date = document.getElementById('form-date').value || '今天';
+      const type = document.getElementById('form-type').value;
+      const title = document.getElementById('form-title').value.trim() || '今天的小记录';
+      const content = document.getElementById('form-content').value.trim() || '写下了第一条变美日记～';
+
+      const typeMap = {
+        skin: '皮肤状态',
+        body: '身材/体重',
+        mood: '心情记事'
+      };
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'diary-item';
+      wrapper.innerHTML = `
+        <div class="diary-avatar">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:600;">${title}</div>
+          <div class="diary-meta">${date} · ${typeMap[type] || ''}</div>
+          <p style="font-size:12px; color:#4b5563; margin-top:4px;">${content}</p>
+        </div>
+      `;
+      list.prepend(wrapper);
+
+      // 清空表单并收起
+      document.getElementById('form-title').value = '';
+      document.getElementById('form-content').value = '';
+      form.style.display = 'none';
+    });
+
+    // 产后阶段切换时，可根据需要调整文案（这里只做占位逻辑）
+    document.getElementById('phase-select').addEventListener('change', (e) => {
+      const v = e.target.value;
+      const plan = document.getElementById('plan-cards');
+      if (v === '1') {
+        plan.innerHTML = `
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; margin-bottom:6px; font-size:12px;">
+            <strong>黄金 42 天：以修复为主</strong><br>
+            重点关注伤口恢复、睡眠补充和简单的产后体位调整。
+          </div>
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; font-size:12px;">
+            <strong>禁止大强度运动</strong><br>
+            如有特殊情况，请先咨询医生或康复师。
+          </div>
+        `;
+      } else if (v === '3') {
+        plan.innerHTML = `
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; margin-bottom:6px; font-size:12px;">
+            <strong>核心激活</strong><br>
+            深层腹肌、盆底肌联合训练，每周 3–4 天。
+          </div>
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; font-size:12px;">
+            <strong>轻量塑形</strong><br>
+            弹力带训练、瑜伽、普拉提，时长 20–30 分钟。
+          </div>
+        `;
+      } else {
+        plan.innerHTML = `
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; margin-bottom:6px; font-size:12px;">
+            <strong>系统性训练</strong><br>
+            加入力量训练、间歇有氧，循序渐进恢复孕前体态。
+          </div>
+          <div style="padding:8px 10px; border-radius:10px; background:#f9fafb; font-size:12px;">
+            <strong>维持节奏</strong><br>
+            一周保持 3–5 次运动，记得同步记录在变美日记里。
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

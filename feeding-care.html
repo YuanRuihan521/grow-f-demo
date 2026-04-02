@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辅食 & 日常照护 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <!-- 顶部 -->
+  <header class="flex items-center justify-between mb-6">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
+        <i class="fas fa-bowl-rice text-yellow-500 text-xl"></i>
+      </div>
+      <div>
+        <p class="text-xs text-yellow-600 font-semibold">育儿模式</p>
+        <h1 class="text-xl md:text-2xl font-bold text-gray-800">辅食 & 日常照护</h1>
+        <p class="text-gray-500 text-sm">
+          按月龄给出“能吃什么”“怎么吃”和日常护理重点，减少信息碎片带来的焦虑。
+        </p>
+      </div>
+    </div>
+    <a href="Grow+F.html"
+       class="text-sm text-gray-500 hover:text-yellow-500 flex items-center">
+      <i class="fas fa-arrow-left mr-1"></i> 返回首页
+    </a>
+  </header>
+
+  <!-- 月龄选择 -->
+  <section class="bg-white rounded-xl shadow-sm p-5 mb-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+          <i class="fas fa-calendar-days text-yellow-500 mr-2"></i> 选择宝宝当前阶段
+        </h2>
+        <p class="text-sm text-gray-600">
+          提供 4 个阶段的大致参考：<span class="font-semibold">0–5 月 / 6–8 月 / 9–12 月 / 1–3 岁</span>。
+          每个阶段给出喂养 & 日常照护的关键点。
+        </p>
+      </div>
+      <div class="w-full md:w-64">
+        <select id="stageSelect"
+                class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+                       focus:outline-none focus:ring-2 focus:ring-yellow-300">
+          <option value="0-5">0–5 月：纯母乳 / 配方奶为主</option>
+          <option value="6-8">6–8 月：尝试添加辅食</option>
+          <option value="9-12">9–12 月：逐步过渡到多样饮食</option>
+          <option value="13-36">1–3 岁：家庭饮食过渡期</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主体 -->
+  <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- 左：能吃什么 & 怎么吃 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 lg:col-span-2">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+        <i class="fas fa-utensils text-yellow-500 mr-2"></i> 本阶段饮食重点
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h3 class="font-semibold mb-2">推荐食物方向</h3>
+          <ul id="foodList" class="list-disc pl-5 space-y-1"></ul>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h3 class="font-semibold mb-2">喂养方式小提示</h3>
+          <ul id="feedList" class="list-disc pl-5 space-y-1"></ul>
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-gray-400">
+        每个宝宝情况不同，如有过敏史、早产、基础疾病等情况，请以儿保 / 营养科医师的个体化建议为准。
+      </p>
+    </section>
+
+    <!-- 右：一周计划小卡 -->
+    <aside class="space-y-6">
+      <section class="bg-white rounded-xl shadow-sm p-5 text-sm text-gray-700">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-list-check text-yellow-500 mr-2"></i> 一周小目标
+        </h2>
+        <ul id="goalList" class="list-disc pl-5 space-y-1"></ul>
+      </section>
+
+      <section class="bg-white rounded-xl shadow-sm p-5 text-sm text-gray-700">
+        <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-circle-info text-yellow-500 mr-2"></i> 安全注意事项
+        </h2>
+        <ul id="safeList" class="list-disc pl-5 space-y-1"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- 日常照护 -->
+  <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl shadow-sm p-5 text-sm text-gray-700">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+        <i class="fas fa-bed text-blue-500 mr-2"></i> 睡眠 & 作息小卡
+      </h2>
+      <ul id="sleepList" class="list-disc pl-5 space-y-1"></ul>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-5 text-sm text-gray-700">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+        <i class="fas fa-bath text-teal-500 mr-2"></i> 日常照护小卡
+      </h2>
+      <ul id="careList" class="list-disc pl-5 space-y-1"></ul>
+    </div>
+  </section>
+</div>
+
+<script>
+  const stageData = {
+    "0-5": {
+      food: [
+        "以母乳或配方奶为主，不急于添加辅食。",
+        "如需更换奶粉，建议循序渐进，观察宝宝大便和精神状态。",
+        "此阶段不需要额外喝水，避免用糖水、米汤等替代奶。"
+      ],
+      feed: [
+        "按需喂养，关注宝宝的饥饿 / 饱足信号，而不是死盯“毫升数”。",
+        "喂奶时尽量抱直一点，结束后轻拍后背，帮助排气。",
+        "有频繁溢奶但精神、体重增长良好，多数属于生理现象。"
+      ],
+      goals: [
+        "观察并大致记录每日吃奶次数和大便情况。",
+        "尝试让一个照护者负责夜间喂养，另一个负责白天家务，减少双方的疲惫。",
+        "建立简单的睡前仪式（洗澡、轻音乐、关灯），帮助宝宝区分白天和夜晚。"
+      ],
+      safe: [
+        "避免蜂蜜、果汁等任何含糖饮料，尤其 1 岁内严禁食用蜂蜜。",
+        "注意奶瓶、奶嘴和吸奶器的清洁，按照说明书消毒。",
+        "不要在宝宝旁边吸烟，减少被动吸烟。"
+      ],
+      sleep: [
+        "多数 0–3 月宝宝白天黑夜都容易碎觉，先保证安全睡眠姿势，不必强行“睡整觉”。",
+        "推荐仰卧睡眠，睡眠环境坚实平坦，避免在沙发、软大床上睡。",
+        "尝试把“吃奶–玩耍–睡觉”连成固定的小循环。"
+      ],
+      care: [
+        "注意臀部皮肤干爽，及时更换尿不湿，如有红屁屁可暂时使用护臀霜。",
+        "洗澡后快速擦干皮肤褶皱处，特别是颈部、大腿根等区域。",
+        "多跟宝宝说话、看着宝宝微笑，是最简单的早教方式。"
+      ]
+    },
+    "6-8": {
+      food: [
+        "在医生认可的前提下，开始尝试单一食物泥，如米糊、蔬菜泥、果泥等。",
+        "每次只新增一种食物，连续试 3 天，无明显过敏再继续扩展。",
+        "辅食是“尝鲜”，奶仍然是主要营养来源。"
+      ],
+      feed: [
+        "辅食从少量开始，一天 1 次，逐渐增加到 2 次。",
+        "质地以细腻泥糊状为主，确保没有大颗粒，避免呛咳风险。",
+        "让宝宝坐在安全的儿童餐椅中进食，不边玩边追着喂。"
+      ],
+      goals: [
+        "尝试让宝宝适应坐在餐椅里吃饭，建立进食场景感。",
+        "记录本周新增了哪些食物，为以后排查过敏提供线索。",
+        "练习用小勺慢慢喂，观察宝宝主动张嘴、转头拒绝等信号。"
+      ],
+      safe: [
+        "坚果整粒、花生米、爆米花等，属于高风险呛咳食物，暂时不要给。",
+        "避免在宝宝哭闹或躺着时喂辅食，防止呛咳。",
+        "一旦出现严重皮疹、呕吐、呼吸困难等情况，立刻就医。"
+      ],
+      sleep: [
+        "夜间醒来次数可能有所减少，但仍存在夜奶，很正常。",
+        "保持固定的睡前流程：洗澡–换尿布–安静陪伴–关灯。",
+        "白天可以安排 2–3 次小睡，过度疲劳反而更难入睡。"
+      ],
+      care: [
+        "增加翻身、抬头、扶坐等大运动练习，注意安全防护。",
+        "给宝宝提供不同材质的玩具，促进手眼协调和触觉体验。",
+        "继续关注口腔清洁，可用纱布沾清水轻轻擦拭牙龈。"
+      ]
+    },
+    "9-12": {
+      food: [
+        "逐渐增加软烂的小块食物，如软饭、面条碎、煮烂的蔬菜丁等。",
+        "开始尝试手抓食物，让宝宝参与进食过程。",
+        "一天辅食 2–3 次，奶量相对减少，但仍是重要营养来源。"
+      ],
+      feed: [
+        "尊重宝宝的饱腹感，不强迫“再吃一口”。",
+        "可以尝试家庭饮食中清淡部分，但要注意少盐少糖少油。",
+        "避免“只喂宝宝最爱的一两样”，鼓励尝试不同味道。"
+      ],
+      goals: [
+        "练习让宝宝自己拿勺或抓食物，哪怕会掉得到处都是也没关系。",
+        "逐渐让宝宝习惯固定的三餐时间点，减少随时加零食。",
+        "记录容易引起便秘或腹泻的食物，作为下次就诊时的补充信息。"
+      ],
+      safe: [
+        "仍要避免整粒坚果、小葡萄等易卡喉食物，可以加工成碎末或细泥。",
+        "用剪刀剪断面条、蔬菜丝，避免过长导致呛咳。",
+        "怀疑食物不耐受或牛奶蛋白过敏时，尽快请专业医生评估。"
+      ],
+      sleep: [
+        "部分宝宝开始减少到 1–2 次白天小睡，关注总睡眠时间是否充足。",
+        "可逐步在睡前减少过度兴奋的活动，如激烈玩闹或看屏幕。",
+        "如果夜醒频繁，先排除生病、长牙不适等原因。"
+      ],
+      care: [
+        "宝宝活动能力增强，家中需做更多安全防护（桌角保护、插座保护等）。",
+        "多与宝宝进行“你丢我捡”“藏猫猫”等互动游戏，鼓励探索。",
+        "注意防止宝宝把小物件放入口中，保证地面和可触及区域相对干净。"
+      ]
+    },
+    "13-36": {
+      food: [
+        "基本可以过渡到家庭饮食，但整体仍需清淡、少盐少糖。",
+        "鼓励宝宝分餐，用小碗小勺，逐渐学习自己吃饭。",
+        "提供多样食物，避免长期只吃同一类（例如只吃肉或只吃主食）。"
+      ],
+      feed: [
+        "建立规律三餐 + 1–2 次加餐的结构，加餐可选水果、酸奶、坚果碎等。",
+        "减少以零食、甜饮料安抚情绪的做法。",
+        "如果拒绝某种食物，可以过几天换个做法再尝试。"
+      ],
+      goals: [
+        "尝试让宝宝参与简单的“做饭过程”，比如洗菜、搅拌等，增加兴趣。",
+        "逐渐减少喝奶次数和总量，更多依靠日常饮食获取营养。",
+        "练习餐桌礼仪：吃饭时尽量不跑动、不边看屏幕边吃。"
+      ],
+      safe: [
+        "避免重口味零食、含糖饮料成为“日常”，可以留给特殊场合。",
+        "如体重或身高变化明显偏离儿保曲线，及时咨询专业医生。",
+        "有呛咳史或吞咽困难的宝宝，更需要医生评估后再调整食物形态。"
+      ],
+      sleep: [
+        "大多宝宝会只保留一次午睡，晚上尽量在固定时间入睡。",
+        "睡前尽量减少屏幕时间，改为讲故事、轻音乐等方式。",
+        "如果夜里仍频繁醒来，排查是否有分离焦虑、噩梦或生活变动。"
+      ],
+      care: [
+        "继续做好家庭安全防护：窗户防护、药品和清洁用品上锁等。",
+        "语言能力发展迅速，多与宝宝对话、讲故事，耐心等待他的回应。",
+        "情绪大爆发（发脾气）很常见，照护者保持冷静比“说教”更重要。"
+      ]
+    }
+  };
+
+  const stageSelect = document.getElementById("stageSelect");
+
+  function setList(id, arr) {
+    const el = document.getElementById(id);
+    el.innerHTML = arr.map(t => `<li>${t}</li>`).join("");
+  }
+
+  function renderStage(stage) {
+    const data = stageData[stage];
+    if (!data) return;
+    setList("foodList", data.food);
+    setList("feedList", data.feed);
+    setList("goalList", data.goals);
+    setList("safeList", data.safe);
+    setList("sleepList", data.sleep);
+    setList("careList", data.care);
+  }
+
+  stageSelect.addEventListener("change", e => renderStage(e.target.value));
+  renderStage(stageSelect.value);
+</script>
+</body>
+</html>

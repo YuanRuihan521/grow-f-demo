@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>职育规划 - 职场与育儿平衡指南</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 统一样式，与原有页面保持一致 */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .page-header { margin-bottom: 2rem; }
+    .page-header h1 { font-size: 1.8rem; color: #374151; display: flex; align-items: center; }
+    .page-header p { color: #6b7280; margin-top: 0.5rem; font-size: 0.95rem; }
+    .grid { display: grid; gap: 1.5rem; }
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .bg-white { background-color: #fff; }
+    .rounded-xl { border-radius: 1rem; }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1); }
+    .p-5 { padding: 1.25rem; }
+    .text-lg { font-size: 1.125rem; }
+    .font-bold { font-weight: 600; }
+    .text-green-800 { color: #166534; }
+    .mb-4 { margin-bottom: 1rem; }
+    .space-y-3 { gap: 0.75rem; }
+    .flex { display: flex; }
+    .justify-between { justify-content: space-between; }
+    .items-center { align-items: center; }
+    .text-sm { font-size: 0.875rem; }
+    .text-green-600 { color: #22c55e; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .border { border: 1px solid #e5e7eb; }
+    .w-full { width: 100%; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .bg-green-500 { background-color: #22c55e; }
+    .text-white { color: #fff; }
+    .hover\:bg-green-600:hover { background-color: #16a34a; }
+    .text-gray-600 { color: #6b7280; }
+    .mt-3 { margin-top: 0.75rem; }
+    .p-3 { padding: 0.75rem; }
+    .bg-gray-50 { background-color: #f9fafb; }
+    .rounded { border-radius: 0.5rem; }
+    .text-xs { font-size: 0.75rem; }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div class="container mx-auto p-6">
+    <div class="page-header">
+      <h1 class="flex items-center">
+        <i class="fas fa-briefcase text-green-500 mr-3"></i>职育规划
+      </h1>
+      <p>平衡职场与育儿，让妈妈既不放弃事业，也不缺席孩子成长</p>
+    </div>
+
+    <!-- 功能板块 -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- 产假政策解读 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <h2 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+          <i class="fas fa-file-contract mr-2"></i>产假/育儿假政策
+        </h2>
+        <div class="space-y-3 mb-4">
+          <div class="flex justify-between p-3 bg-gray-50 rounded">
+            <div>
+              <p class="text-sm font-medium">基础产假</p>
+              <p class="text-xs text-gray-600">全国统一标准</p>
+            </div>
+            <span class="text-green-600 font-medium">98天</span>
+          </div>
+          <div class="flex justify-between p-3 bg-gray-50 rounded">
+            <div>
+              <p class="text-sm font-medium">延长产假</p>
+              <p class="text-xs text-gray-600">各省差异（示例：广东80天）</p>
+            </div>
+            <span class="text-green-600 font-medium">80天</span>
+          </div>
+          <div class="flex justify-between p-3 bg-gray-50 rounded">
+            <div>
+              <p class="text-sm font-medium">育儿假</p>
+              <p class="text-xs text-gray-600">夫妻双方均可享受</p>
+            </div>
+            <span class="text-green-600 font-medium">每年10天</span>
+          </div>
+        </div>
+        <div class="flex items-center text-sm text-green-600 hover:underline">
+          <i class="fas fa-map-marker-alt mr-1"></i> 选择所在省份，查看详细政策→
+        </div>
+      </div>
+
+      <!-- 产假工资计算器 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <h2 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+          <i class="fas fa-calculator mr-2"></i>产假工资计算器
+        </h2>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">所在城市</label>
+            <select class="w-full border rounded p-2 text-sm">
+              <option>请选择城市</option>
+              <option>北京</option>
+              <option>上海</option>
+              <option>广州</option>
+              <option>深圳</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">上一年度平均工资（元）</label>
+            <input type="number" placeholder="输入金额" class="w-full border rounded p-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">产假总天数</label>
+            <input type="number" placeholder="如178天" class="w-full border rounded p-2 text-sm">
+          </div>
+        </div>
+        <button class="w-full bg-green-500 text-white py-2 rounded text-sm hover:bg-green-600">
+          计算产假工资
+        </button>
+      </div>
+
+      <!-- 职场回归准备 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <h2 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+          <i class="fas fa-graduation-cap mr-2"></i>职场回归准备
+        </h2>
+        <div class="space-y-3 mb-4">
+          <div class="flex items-start">
+            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+            <div>
+              <p class="text-sm font-medium">行业动态学习</p>
+              <p class="text-xs text-gray-600">产假期间保持行业敏感度</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+            <div>
+              <p class="text-sm font-medium">技能提升课程</p>
+              <p class="text-xs text-gray-600">针对性补充专业能力</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+            <div>
+              <p class="text-sm font-medium">远程办公申请</p>
+              <p class="text-xs text-gray-600">灵活办公模式沟通模板</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#" class="block text-center text-sm text-green-600 hover:underline p-2 border rounded">
+            下载申请模板
+          </a>
+          <a href="#" class="block text-center text-sm text-green-600 hover:underline p-2 border rounded">
+            查看提升课程
+          </a>
+        </div>
+      </div>
+
+      <!-- 育儿与工作匹配 -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <h2 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+          <i class="fas fa-baby-carriage mr-2"></i>育儿服务匹配
+        </h2>
+        <p class="text-sm text-gray-600 mb-3">根据你的工作时间，匹配合适的育儿服务</p>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">工作模式</label>
+            <select class="w-full border rounded p-2 text-sm">
+              <option>全职坐班</option>
+              <option>远程办公</option>
+              <option>弹性工作</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">需要服务时段</label>
+            <select class="w-full border rounded p-2 text-sm">
+              <option>工作日全天</option>
+              <option>工作日半天</option>
+              <option>周末托管</option>
+            </select>
+          </div>
+        </div>
+        <button class="w-full bg-green-500 text-white py-2 rounded text-sm hover:bg-green-600">
+          匹配育儿嫂/托育机构
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

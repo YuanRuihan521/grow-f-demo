@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow+F AI 对话助手</title>
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(180deg, #fff7fa 0%, #f8fbff 100%);
+        }
+        .chat-container {
+            background: rgba(255,255,255,0.96);
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            padding: 24px;
+            height: 82vh;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f8dfe7;
+        }
+        .chat-header {
+            margin-bottom: 14px;
+        }
+        .chat-header h1 {
+            margin: 0 0 6px;
+            font-size: 24px;
+            color: #c76a90;
+        }
+        .chat-header p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 0;
+            margin-bottom: 16px;
+        }
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 18px;
+            max-width: 82%;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .user-message {
+            background: #e9f4ff;
+            margin-left: auto;
+            border-bottom-right-radius: 6px;
+            color: #1f2937;
+        }
+        .ai-message {
+            background: #fff3f7;
+            margin-right: auto;
+            border-bottom-left-radius: 6px;
+            color: #374151;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        #user-input {
+            flex: 1;
+            padding: 13px 15px;
+            border: 1px solid #ecd7df;
+            border-radius: 20px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+        }
+        #user-input:focus {
+            border-color: #d98aa6;
+            box-shadow: 0 0 0 3px rgba(217,138,166,0.12);
+        }
+        #send-btn {
+            background: #e8a2ba;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        #send-btn:hover {
+            background: #d88aa6;
+        }
+        #send-btn:disabled {
+            background: #d8d8d8;
+            cursor: not-allowed;
+        }
+        .api-status {
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .tips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .tip-chip {
+            border: 1px solid #f0d5de;
+            background: #fff;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #8a556b;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tip-chip:hover {
+            background: #fff3f7;
+        }
+        @media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .chat-container {
+        padding: 16px;
+        height: calc(100vh - 24px);
+        border-radius: 16px;
+    }
+
+    .chat-header h1 {
+        font-size: 20px;
+    }
+
+    .chat-header p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .message {
+        max-width: 92%;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .tips {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+    }
+
+    .tip-chip {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    #user-input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #send-btn {
+        width: 100%;
+        height: 44px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>Grow+F AI 对话助手</h1>
+            <p>当前为前端演示版，已切换为 DeepSeek 接口。它更适合做备孕、怀孕、育儿和爸爸同行模块的轻问答体验。</p>
+        </div>
+
+        <div class="tips">
+            <button class="tip-chip" onclick="fillQuestion('备孕期间男方需要做哪些检查？')">备孕爸爸要做什么检查</button>
+            <button class="tip-chip" onclick="fillQuestion('怀孕期爸爸出现哪些情况要尽快联系医院？')">孕期异常先看什么</button>
+            <button class="tip-chip" onclick="fillQuestion('新手爸爸半夜怎么安抚宝宝比较稳妥？')">夜醒安抚怎么做</button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">
+                你好，我是 Grow+F 的孕产育对话助手。
+                你可以问我备孕准备、孕期陪伴、育儿照护，也可以问我准爸爸和新手爸爸现在最该做什么。
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="输入你的问题..."
+                   onkeypress="if(event.key==='Enter')sendQuestion()">
+            <button id="send-btn" onclick="sendQuestion()">发送</button>
+        </div>
+
+        <div class="api-status" id="api-status">接口待命中</div>
+    </div>
+
+    <script>
+        // 演示说明：
+        // 1) 这个 key 现在直接写在前端里，只适合课堂演示 / 测试。
+        // 2) 正式上线时一定要移到后端，否则浏览器里可以直接看到密钥。
+        const API_KEY = "sk-d83efd1ac001422d915d485fc5445ad9";
+        const API_URL = "https://api.deepseek.com/chat/completions";
+        const MODEL_NAME = "deepseek-chat";
+
+        const chatMessages = document.getElementById('chat-messages');
+        const statusDiv = document.getElementById('api-status');
+        const sendBtn = document.getElementById('send-btn');
+        const userInputEl = document.getElementById('user-input');
+
+        const conversationHistory = [
+            {
+                role: "system",
+                content: "你是 Grow+F 的温柔型孕产育助手。回答要自然、实用、少一点AI腔，多给可执行建议。遇到医疗风险时，提醒用户及时联系医生或医院。"
+            },
+            {
+                role: "assistant",
+                content: "你好，我是 Grow+F 的孕产育对话助手。你可以问我备孕准备、孕期陪伴、育儿照护，也可以问我准爸爸和新手爸爸现在最该做什么。"
+            }
+        ];
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function fillQuestion(text) {
+            userInputEl.value = text;
+            userInputEl.focus();
+        }
+
+        const presetQuestion = localStorage.getItem('growf_prefill_question');
+        if (presetQuestion) {
+            userInputEl.value = presetQuestion;
+            localStorage.removeItem('growf_prefill_question');
+        }
+
+        async function sendQuestion() {
+            const userInput = userInputEl.value.trim();
+            if (!userInput) return;
+
+            addMessage(userInput, true);
+            conversationHistory.push({ role: "user", content: userInput });
+            userInputEl.value = '';
+
+            sendBtn.disabled = true;
+            statusDiv.textContent = "DeepSeek 正在整理回复...";
+            statusDiv.style.color = "#c76a90";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: MODEL_NAME,
+                        messages: conversationHistory,
+                        temperature: 0.7,
+                        stream: false
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.error("DeepSeek API error:", data);
+                    throw new Error(data.error?.message || `请求失败（状态码：${response.status}）`);
+                }
+
+                const aiResponse = data?.choices?.[0]?.message?.content?.trim() || "暂时没有获取到有效回复。";
+                conversationHistory.push({ role: "assistant", content: aiResponse });
+                addMessage(aiResponse);
+
+                statusDiv.textContent = "回复成功";
+                statusDiv.style.color = "#4caf50";
+            } catch (error) {
+                console.error("请求失败详情:", error);
+                addMessage(`当前请求失败：${error.message}。如果你是在本地直接双击 HTML 打开，请优先用本地服务器运行项目，并检查 API key 是否仍然有效。`);
+                statusDiv.textContent = "请求失败，请检查控制台";
+                statusDiv.style.color = "#ef4444";
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

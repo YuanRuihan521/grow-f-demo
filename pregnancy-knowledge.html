@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>当周知识小卡 - Grow+F</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 图标 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- 顶部导航 -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
+          <i class="fas fa-lightbulb text-yellow-500 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-pink-600 font-semibold">怀孕模式</p>
+          <h1 class="text-xl md:text-2xl font-bold text-gray-800">当周知识小卡</h1>
+          <p class="text-gray-500 text-sm">
+            每一周给你 3 条可靠小知识，帮你分清“正常变化”和“需要看医生”的区别。
+          </p>
+        </div>
+      </div>
+      <a
+        href="Grow+F.html"
+        class="text-sm text-gray-500 hover:text-pink-500 flex items-center"
+      >
+        <i class="fas fa-arrow-left mr-1"></i> 返回首页
+      </a>
+    </header>
+
+    <!-- 孕周选择 + 概览 -->
+    <section class="bg-white rounded-xl shadow-sm p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+            <i class="fas fa-calendar-week text-pink-500 mr-2"></i> 选择当前孕周
+          </h2>
+          <p class="text-sm text-gray-600">
+            滑动选择大致孕周，系统会按
+            <span class="font-semibold">早孕（1–12 周）/ 中孕（13–27 周）/ 晚孕（28–40 周）</span>
+            给出当周重点提示。
+          </p>
+        </div>
+        <div class="w-full md:w-72">
+          <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+            <span>第 <span id="weekNumber">10</span> 周</span>
+            <span id="weekStage" class="font-medium text-pink-500">早孕期</span>
+          </div>
+          <input
+            id="weekRange"
+            type="range"
+            min="4"
+            max="40"
+            value="10"
+            class="w-full accent-pink-500"
+          />
+          <div class="flex justify-between text-[11px] text-gray-400 mt-1">
+            <span>4 周</span>
+            <span>12 周</span>
+            <span>20 周</span>
+            <span>28 周</span>
+            <span>40 周</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="bg-pink-50 rounded-lg p-4">
+          <p class="text-xs text-gray-500 mb-1">本周三个核心点</p>
+          <ul id="summaryList" class="space-y-1 text-gray-700"></ul>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-4">
+          <p class="text-xs text-gray-500 mb-1">哪些属于“正常变化”</p>
+          <ul id="normalList" class="space-y-1 text-gray-700"></ul>
+        </div>
+        <div class="bg-amber-50 rounded-lg p-4">
+          <p class="text-xs text-gray-500 mb-1">哪些情况要尽快咨询医生</p>
+          <ul id="alertList" class="space-y-1 text-gray-700"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主体三大模块 -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 身体变化 & 产检 -->
+      <section class="bg-white rounded-xl shadow-sm p-5 lg:col-span-2">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-stethoscope text-pink-500 mr-2"></i> 身体变化 & 产检重点
+        </h2>
+        <p class="text-sm text-gray-600 mb-3">
+          系统会根据孕周，帮你把「本周需要记住的产检知识」压缩成几条小卡片，配合你自己的医生建议一起参考。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+          <div class="bg-gray-50 rounded-lg p-4">
+            <h3 class="font-semibold mb-2 flex items-center">
+              <span class="w-6 h-6 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center mr-2">
+                1
+              </span>
+              本周身体变化
+            </h3>
+            <ul id="bodyList" class="list-disc pl-5 space-y-1"></ul>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <h3 class="font-semibold mb-2 flex items-center">
+              <span class="w-6 h-6 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center mr-2">
+                2
+              </span>
+              产检相关小提示
+            </h3>
+            <ul id="checkList" class="list-disc pl-5 space-y-1"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：给医生看的“备忘录” -->
+      <aside class="space-y-6">
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-clipboard-list text-pink-500 mr-2"></i> 给医生看的 3 个问题
+          </h2>
+          <p class="text-xs text-gray-500 mb-2">
+            下次产检前，可以把想问的问题写在这里，到医院直接照着问，减少“回家才想起来”的懊恼。
+          </p>
+          <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-2">
+            <li>关于本周身体感觉，有什么是我需要特别留意的吗？</li>
+            <li>下一次产检大概安排在什么时候？需要提前空腹 / 预约吗？</li>
+            <li>根据目前情况，我在饮食、运动或休息上需要做什么调整？</li>
+          </ol>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-bookmark text-pink-500 mr-2"></i> 安全小贴士
+          </h2>
+          <ul class="text-sm text-gray-700 space-y-2">
+            <li>· 本页内容为一般性科普，不能替代你的主诊医生意见。</li>
+            <li>· 如果你已经在遵循某个明确的医疗方案，请以该方案为主。</li>
+            <li>· 突然出现剧烈不适（大出血、剧痛、意识模糊等），不要犹豫，直接急诊。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <!-- 饮食 & 运动 + 情绪模块 -->
+    <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl shadow-sm p-5">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-carrot text-green-500 mr-2"></i> 当周饮食 & 运动小卡
+        </h2>
+        <p class="text-sm text-gray-600 mb-3">
+          不需要复杂食谱，只要抓住当周的 2–3 个重点，就已经很棒了。
+        </p>
+        <ul id="dietList" class="list-disc pl-5 text-sm text-gray-700 space-y-1"></ul>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm p-5">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+          <i class="fas fa-heart text-purple-500 mr-2"></i> 情绪 & 关系小卡
+        </h2>
+        <p class="text-sm text-gray-600 mb-3">
+          情绪的起伏也是孕期的一部分，可以和伴侣或家人一起看这一块。
+        </p>
+        <ul id="emotionList" class="list-disc pl-5 text-sm text-gray-700 space-y-1"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 按孕周分为早/中/晚三段，给不同的小卡内容
+    const tipsData = {
+      early: {
+        summary: [
+          "确认胎囊着床，遵循医生安排完成基础检查。",
+          "叶酸和基础营养要跟上，不必“吃两人份”。",
+          "轻微恶心、乏力多属常见早孕反应。"
+        ],
+        normal: [
+          "轻微恶心、嗜睡、食欲改变。",
+          "乳房胀痛、轻微腰酸。",
+          "偶尔一两次少量褐色分泌物，但很快消失。"
+        ],
+        alert: [
+          "下腹持续明显疼痛或单侧剧痛。",
+          "阴道鲜红色出血、血量像月经或更多。",
+          "头痛剧烈、视物模糊、反复呕吐吃不下东西。"
+        ],
+        body: [
+          "体温略有升高、容易疲倦，是黄体素增加的常见表现。",
+          "情绪敏感、容易想很多，也属于激素变化引起的正常反应。",
+          "多数人此时外观肚子还不明显，不用刻意“挺肚子”。"
+        ],
+        check: [
+          "遵医嘱完成血 HCG、孕酮、B 超等检查，排除宫外孕等风险。",
+          "如有基础疾病（甲状腺、糖尿病等），要尽早和相关专科医生沟通。",
+          "记下医生交代的下次复查时间和是否需要空腹。"
+        ],
+        diet: [
+          "保持清淡、多样饮食，“少量多餐”可以缓解恶心。",
+          "持续补充叶酸，如医生有额外维生素或药物建议，以医生为主。",
+          "暂时避免生食（生鱼片、生鸡蛋等）和来路不明的保健品。"
+        ],
+        emotion: [
+          "允许自己“紧张一点”，这是对新生命的在意，不是矫情。",
+          "可以和伴侣约定，每周至少一次好好聊聊感受，而不是只聊检查结果。",
+          "如果情绪持续低落超过两周，影响睡眠和食欲，建议和医生或心理专业人士沟通。"
+        ]
+      },
+      middle: {
+        summary: [
+          "多数人进入“孕期相对舒适期”，可以适当安排工作与出行。",
+          "按时完成唐筛、系统超声等重要检查。",
+          "开始感受到胎动，学会区分“正常”与“明显异常”。"
+        ],
+        normal: [
+          "子宫增大，腰背酸胀感略明显。",
+          "胎动逐渐规律，有时活泼、有时安静。",
+          "轻微下肢水肿，休息后可缓解。"
+        ],
+        alert: [
+          "胎动突然明显减少或几乎感觉不到（与平时相比）。",
+          "持续腹痛、规律性腹部发紧或出血。",
+          "头晕、胸闷、呼吸困难等明显不适。"
+        ],
+        body: [
+          "体重会比早孕期增长更快一点，可记录每周体重变化。",
+          "肚子逐渐隆起，皮肤出现轻微瘙痒或妊娠纹属常见情况。",
+          "有时会出现轻微小腿抽筋，与钙、镁摄入及体位有关。"
+        ],
+        check: [
+          "根据医生安排完成唐筛、无创 DNA 或相关筛查。",
+          "按时进行系统超声（大排畸）等重要检查。",
+          "携带以往检查结果，方便医生综合判断。"
+        ],
+        diet: [
+          "控制体重增加速度：不是“能吃就是好”，而是“吃得刚刚好”。",
+          "每天保证优质蛋白：鱼、瘦肉、蛋、奶、豆制品轮流搭配。",
+          "适量运动如散步、孕妇瑜伽等，如有不适应及时停止并咨询医生。"
+        ],
+        emotion: [
+          "可以和伴侣一起给宝宝起个小名，增加正向期待感。",
+          "把亲朋的“好意建议”分级处理：必要信息留下，情绪压力适当屏蔽。",
+          "如果开始担心分娩疼痛，可以在医生指导下了解无痛分娩等选择。"
+        ]
+      },
+      late: {
+        summary: [
+          "关注胎动和宫缩模式变化，提前学习分娩征象。",
+          "根据医生建议完成晚孕期各项产检。",
+          "准备待产包和照护安排，缓解“临时手忙脚乱”。"
+        ],
+        normal: [
+          "明显的“假性宫缩”：偶尔肚子发紧，休息后缓解。",
+          "胎动形式改变：踢腿变少，但“顶、滚动”的感觉仍规律。",
+          "下肢水肿加重，长时间站立后更明显。"
+        ],
+        alert: [
+          "胎动突然比平时明显减少或几乎感受不到。",
+          "羊水疑似流出（持续流水样、无法控制）。",
+          "规律宫缩（每 5–10 分钟一次）伴明显疼痛、出血等。"
+        ],
+        body: [
+          "子宫已明显增大，睡觉建议左侧位，有助于胎盘血流。",
+          "耻骨联合、骨盆周围酸胀感是常见现象，可以用托腹带减轻负担。",
+          "夜间频繁起夜属正常，但若伴明显尿痛需及时就医。"
+        ],
+        check: [
+          "按医嘱完成晚孕期 B 超、胎心监护（NST）等检查。",
+          "如有妊娠期高血压、糖尿病等情况，要格外注意复查频率。",
+          "提前了解医院入院流程、待产须知，把重要电话存在手机里。"
+        ],
+        diet: [
+          "避免一次性大量进食，以免胃部过度胀满、影响睡眠。",
+          "注意补铁、补钙，如有贫血或其他指标异常按医生方案执行。",
+          "可以准备产后容易吃下去的食物清单，提前和家人沟通。"
+        ],
+        emotion: [
+          "临近分娩焦虑很常见，可以向医生详细询问流程，减少未知感。",
+          "和家人明确谁负责产后陪护、谁负责做饭/接送等，避免“到时候再说”。",
+          "如果对分娩特别恐惧，可以考虑参加医院的孕妇课堂或线上课程。"
+        ]
+      }
+    };
+
+    function getStage(week) {
+      if (week <= 12) return "early";
+      if (week <= 27) return "middle";
+      return "late";
+    }
+
+    function setList(id, arr) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = arr
+        .map(
+          (t) =>
+            `<li class="flex items-start"><span class="mt-1 mr-2 text-xs text-pink-400">•</span><span>${t}</span></li>`
+        )
+        .join("");
+    }
+
+    function renderTips(week) {
+      const stage = getStage(week);
+      const data = tipsData[stage];
+
+      const stageTextMap = {
+        early: "早孕期（1–12 周）",
+        middle: "中孕期（13–27 周）",
+        late: "晚孕期（28–40 周）"
+      };
+
+      document.getElementById("weekNumber").textContent = week;
+      document.getElementById("weekStage").textContent = stageTextMap[stage];
+
+      setList("summaryList", data.summary);
+      setList("normalList", data.normal);
+      setList("alertList", data.alert);
+      setList("bodyList", data.body);
+      setList("checkList", data.check);
+      setList("dietList", data.diet);
+      setList("emotionList", data.emotion);
+    }
+
+    const weekRange = document.getElementById("weekRange");
+    weekRange.addEventListener("input", (e) => {
+      const week = parseInt(e.target.value, 10);
+      renderTips(week);
+    });
+
+    // 初始渲染
+    renderTips(parseInt(weekRange.value, 10));
+  </script>
+</body>
+</html>

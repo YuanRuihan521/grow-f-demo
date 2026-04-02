@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>爸爸同行 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseSoft: '#FFF4F7',
+            peachSoft: '#FFF8F3',
+            skySoft: '#F5FAFF',
+            mintSoft: '#F4FBF8',
+            textMain: '#374151',
+            brand: '#E68FAC'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(17, 24, 39, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-b from-roseSoft via-white to-skySoft min-h-screen text-textMain">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center shadow-soft">
+          <i class="fas fa-people-arrows-left-right text-sky-500 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-sky-600 font-semibold tracking-wide">Grow+F · 家庭协同</p>
+          <h1 class="text-2xl md:text-3xl font-bold text-gray-800">爸爸同行</h1>
+          <p class="text-sm text-gray-500 mt-1">给准爸爸和新手爸爸的实用陪伴站。少一点空话，多一点今天就能做到的事。</p>
+        </div>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <a href="Grow+F.html" class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-sky-600 transition"><i class="fas fa-arrow-left mr-1"></i> 返回首页</a>
+        <a href="ai_chat.html" class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-sky-500 text-white hover:bg-sky-600 transition"><i class="fas fa-comment-dots mr-1"></i> 去问AI助手</a>
+      </div>
+    </header>
+
+    <section class="bg-white/90 rounded-[28px] shadow-sm p-6 md:p-10 mb-6 border border-blue-50">
+      <div class="flex flex-wrap gap-3 mb-5">
+        <span class="rounded-full bg-blue-50 px-4 py-2 text-sm text-blue-600">面向爸爸本人</span>
+        <span class="rounded-full bg-rose-50 px-4 py-2 text-sm text-rose-500">覆盖备孕・怀孕・育儿</span>
+      </div>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
+          你不是来看“建议”的，你是来知道现在该做什么的。
+      </h2>
+
+      <p class="mt-5 text-sm md:text-base text-gray-600 leading-8 max-w-4xl">
+          这一页把爸爸最容易关心、也最容易卡住的内容拆成三段：备孕先看检查和生活方式，怀孕先看陪同、风险和待产，育儿先看喂养、夜醒、安全和分工。你可以按阶段进入，也可以直接进入你现在最需要的一页。
+      </p>
+
+  <div class="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <a href="#" class="rounded-3xl bg-blue-50 p-5 block">
+      <span class="text-sm text-blue-600">先解决</span>
+      <h3 class="mt-3 text-xl font-bold text-gray-900">我现在该先做哪件事</h3>
+      <p class="mt-3 text-sm leading-7 text-gray-600">
+        从检查、作息、工作影响和两人协同开始，先把最影响备孕效率的事情捋顺。
+      </p>
+    </a>
+
+    <a href="#" class="rounded-3xl bg-rose-50 p-5 block">
+      <span class="text-sm text-rose-500">再解决</span>
+      <h3 class="mt-3 text-xl font-bold text-gray-900">我怎么陪伴才更有用</h3>
+      <p class="mt-3 text-sm leading-7 text-gray-600">
+        不只是陪着去，而是知道产检、异常信号、情绪支持和待产安排该怎么接住。
+      </p>
+    </a>
+
+    <a href="#" class="rounded-3xl bg-emerald-50 p-5 block">
+      <span class="text-sm text-emerald-600">最后解决</span>
+      <h3 class="mt-3 text-xl font-bold text-gray-900">我们怎么把分工跑顺</h3>
+      <p class="mt-3 text-sm leading-7 text-gray-600">
+        从喂养、夜醒、疫苗记录到家庭节奏，把“帮忙”变成真正能独立接手的一部分。
+      </p>
+    </a>
+  </div>
+</section>
+
+    <section class="bg-white/90 rounded-3xl shadow-soft border border-white p-5 md:p-6 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800 flex items-center"><i class="fas fa-route text-sky-500 mr-2"></i> 三阶段导航</h2>
+          <p class="text-sm text-gray-500 mt-1">按你现在所在的阶段进入，每个阶段都有 4 个真正能点开的实用页面。</p>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-2 whitespace-nowrap" id="phaseTabs">
+          <button data-phase="prepare" class="phase-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-blue-500 text-white shadow-sm">备孕期</button>
+          <button data-phase="pregnancy" class="phase-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-600">怀孕期</button>
+          <button data-phase="parenting" class="phase-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-600">育儿期</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 space-y-6">
+          <section class="bg-slate-50 rounded-3xl p-5">
+            <div class="flex items-center justify-between gap-3 mb-3 flex-wrap">
+              <h3 id="phaseTitle" class="text-xl font-bold text-gray-800"></h3>
+              <span id="phaseBadge" class="text-xs px-3 py-1 rounded-full bg-white text-gray-500 border"></span>
+            </div>
+            <p id="phaseDesc" class="text-sm text-gray-600 leading-7"></p>
+          </section>
+
+          <section>
+            <div class="flex items-center justify-between gap-3 mb-3 flex-wrap">
+              <h3 class="text-base font-semibold text-gray-800 flex items-center"><i class="fas fa-compass text-amber-500 mr-2"></i> 这个阶段，爸爸最值得先点开的内容</h3>
+              <a id="primaryLink" href="#" class="text-sm text-sky-600 hover:text-sky-700">先从推荐入口开始 <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div id="focusCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </section>
+
+          <section class="bg-white rounded-3xl border border-gray-100 shadow-soft p-5">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <h3 class="text-base font-semibold text-gray-800 flex items-center"><i class="fas fa-list-check text-emerald-500 mr-2"></i> 这阶段先把哪 3 件事做了</h3>
+              <button id="resetChecklist" class="text-xs px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition">清空勾选</button>
+            </div>
+            <div id="checklist" class="space-y-3 text-sm"></div>
+          </section>
+
+          <section class="bg-white rounded-3xl border border-gray-100 shadow-soft p-5">
+            <h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-comment-dots text-rose-500 mr-2"></i> 爸爸更容易说出口的话</h3>
+            <div id="supportTips" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"></div>
+          </section>
+        </div>
+
+        <aside class="space-y-6">
+          <section class="bg-white rounded-3xl border border-gray-100 shadow-soft p-5">
+            <h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-thumbtack text-sky-500 mr-2"></i> 这阶段先记住</h3>
+            <div id="sideNotes" class="space-y-3 text-sm"></div>
+          </section>
+
+          <section class="bg-white rounded-3xl border border-gray-100 shadow-soft p-5">
+            <h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-fire text-amber-500 mr-2"></i> 高频入口</h3>
+            <div id="hotLinks" class="space-y-3 text-sm"></div>
+          </section>
+
+          <section class="bg-white rounded-3xl border border-gray-100 shadow-soft p-5">
+            <h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-heart text-rose-500 mr-2"></i> 今天爸爸状态如何？</h3>
+            <div class="grid grid-cols-3 gap-2 mb-3">
+              <button class="mood-btn rounded-xl bg-emerald-50 text-emerald-700 py-2 text-sm" data-mood="平稳">平稳</button>
+              <button class="mood-btn rounded-xl bg-amber-50 text-amber-700 py-2 text-sm" data-mood="有点累">有点累</button>
+              <button class="mood-btn rounded-xl bg-rose-50 text-rose-700 py-2 text-sm" data-mood="压力大">压力大</button>
+            </div>
+            <p id="moodResult" class="text-sm text-gray-600 leading-7">先记录状态，再决定今天先做什么。爸爸稳定了，这个家往往也会更稳一点。</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const phaseData = {"prepare": {"title": "备孕期 · 先把身体和节奏一起准备好", "badge": "关注：检查、习惯、工作暴露、两人计划", "desc": "这一阶段，很多爸爸最需要的不是更多道理，而是一条能马上开始的准备路径：先检查，再调整生活习惯，再把工作影响和两人分工理顺。", "top_tasks": ["先约检查，不拖。", "先稳作息，不拼命。", "先聊分工，不闷着。"], "tips": ["先把影响受孕效率的事情做减法。", "别把备孕默认为女方单线程任务。", "能共享的事情尽量共享：日历、清单、预算。"], "hot_links": ["dad-prepare-checkup.html", "dad-prepare-lifestyle.html", "dad-prepare-partner-plan.html"], "cards": [{"title": "生育力与检查", "desc": "把检查流程理顺，少走弯路。", "href": "dad-prepare-checkup.html", "icon": "fa-microscope", "color": "sky"}, {"title": "生活方式调整", "desc": "睡眠、烟酒、运动和体重先稳住。", "href": "dad-prepare-lifestyle.html", "icon": "fa-dumbbell", "color": "emerald"}, {"title": "工作与暴露风险", "desc": "高温、久坐、夜班和压力提前看。", "href": "dad-prepare-work-risk.html", "icon": "fa-helmet-safety", "color": "amber"}, {"title": "两人备孕协同", "desc": "把体检、预算、时间和分工说清楚。", "href": "dad-prepare-partner-plan.html", "icon": "fa-people-arrows", "color": "rose"}]}, "pregnancy": {"title": "怀孕期 · 爸爸要成为稳定的执行者", "badge": "关注：产检、风险信号、陪伴分工、待产准备", "desc": "进入怀孕期后，爸爸的价值体现在“知道现在该做什么、遇事不乱、日常能接得住”。产检陪同、异常判断、家务分担和待产流程，是最容易产生差异化体验的四块。", "top_tasks": ["记住关键产检。", "留好就医通道。", "提前演练待产流程。"], "tips": ["不舒服时先做现实支持，不急着讲大道理。", "把医院资料和路线提前固定下来。", "孕晚期越接近生产，越要把流程想清楚。"], "hot_links": ["dad-pregnancy-checkups.html", "dad-pregnancy-warning-signs.html", "dad-pregnancy-birth-plan.html"], "cards": [{"title": "产检陪同与孕周安排", "desc": "把关键产检和每周任务放进你的日历。", "href": "dad-pregnancy-checkups.html", "icon": "fa-calendar-check", "color": "sky"}, {"title": "异常信号与就医判断", "desc": "先记住关键红线，遇事不慌。", "href": "dad-pregnancy-warning-signs.html", "icon": "fa-triangle-exclamation", "color": "rose"}, {"title": "陪伴沟通与家务分担", "desc": "把支持从“口头关心”变成固定动作。", "href": "dad-pregnancy-support.html", "icon": "fa-hand-holding-heart", "color": "emerald"}, {"title": "待产准备与分娩当天", "desc": "把待产包、路线和联络流程提前准备好。", "href": "dad-pregnancy-birth-plan.html", "icon": "fa-car-side", "color": "amber"}]}, "parenting": {"title": "育儿期 · 从“会帮忙”走向“能独立带”", "badge": "关注：喂养、睡眠、安全、疫苗、情绪协同", "desc": "宝宝出生后，爸爸更需要的是可复制的带娃能力：会照护、懂流程、能轮班、会记录，也能看见自己和伴侣的疲惫。页面内容会更强调步骤感和实操性。", "top_tasks": ["先稳喂养。", "先稳夜里流程。", "先稳家庭分工。"], "tips": ["育儿最先抓安全、喂养、睡眠三件事。", "把重要时间点写下来，不全靠记忆。", "太累时先求稳，再追求完美。"], "hot_links": ["dad-parenting-feeding.html", "dad-parenting-sleep.html", "dad-parenting-family-balance.html"], "cards": [{"title": "喂养与日常照护", "desc": "喂奶、拍嗝、换尿布先练顺。", "href": "dad-parenting-feeding.html", "icon": "fa-bottle-water", "color": "sky"}, {"title": "夜醒安抚与安全睡眠", "desc": "先把安全和夜里流程稳住。", "href": "dad-parenting-sleep.html", "icon": "fa-moon", "color": "indigo"}, {"title": "疫苗体检与成长记录", "desc": "把时间线和资料抓在手里。", "href": "dad-parenting-vaccine.html", "icon": "fa-syringe", "color": "emerald"}, {"title": "爸爸情绪与家庭协同", "desc": "别只顾着带娃，也要顾到家里的状态。", "href": "dad-parenting-family-balance.html", "icon": "fa-people-roof", "color": "rose"}]}};
+    const toneMap = {
+      sky: 'bg-sky-50 border-sky-100 text-sky-600',
+      emerald: 'bg-emerald-50 border-emerald-100 text-emerald-600',
+      amber: 'bg-amber-50 border-amber-100 text-amber-600',
+      rose: 'bg-rose-50 border-rose-100 text-rose-500',
+      indigo: 'bg-indigo-50 border-indigo-100 text-indigo-600'
+    };
+
+    const phaseTitle = document.getElementById('phaseTitle');
+    const phaseBadge = document.getElementById('phaseBadge');
+    const phaseDesc = document.getElementById('phaseDesc');
+    const focusCards = document.getElementById('focusCards');
+    const checklist = document.getElementById('checklist');
+    const supportTips = document.getElementById('supportTips');
+    const sideNotes = document.getElementById('sideNotes');
+    const hotLinks = document.getElementById('hotLinks');
+    const primaryLink = document.getElementById('primaryLink');
+    const phaseButtons = document.querySelectorAll('.phase-btn');
+    const resetChecklist = document.getElementById('resetChecklist');
+    let currentPhase = 'prepare';
+
+    function getChecklistKey(phase) { return `growf_dad_hub_checklist_${phase}`; }
+
+    function renderPhase(phase) {
+      currentPhase = phase;
+      const data = phaseData[phase];
+      phaseTitle.textContent = data.title;
+      phaseBadge.textContent = data.badge;
+      phaseDesc.textContent = data.desc;
+      primaryLink.href = data.cards[0].href;
+
+      focusCards.innerHTML = data.cards.map(item => `
+        <a href="${item.href}" class="block rounded-3xl border bg-white p-4 shadow-soft hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-2xl border flex items-center justify-center mb-3 ${toneMap[item.color] || toneMap.sky}">
+            <i class="fas ${item.icon}"></i>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <h4 class="font-semibold text-gray-800">${item.title}</h4>
+            <span class="text-xs text-sky-600">进入 <i class="fas fa-angle-right ml-1"></i></span>
+          </div>
+          <p class="text-sm text-gray-600 leading-7">${item.desc}</p>
+        </a>
+      `).join('');
+
+      const checkedMap = JSON.parse(localStorage.getItem(getChecklistKey(phase)) || '{}');
+      checklist.innerHTML = data.top_tasks.map((item, index) => `
+        <label class="flex items-start gap-3 rounded-2xl border border-gray-100 px-4 py-3 hover:bg-gray-50 transition">
+          <input type="checkbox" data-index="${index}" class="phase-check mt-1 accent-pink-500" ${checkedMap[index] ? 'checked' : ''}>
+          <span class="text-gray-700 leading-7">${item}</span>
+        </label>
+      `).join('');
+
+      supportTips.innerHTML = [
+        { title: '对伴侣可以这样说', text: phase === 'prepare' ? '“这件事我们一起推进，不让你一个人查、一个人记、一个人担心。”' : phase === 'pregnancy' ? '“你先告诉我你现在最需要什么，我先把眼前这一件接住。”' : '“今晚我来接一段，你先睡会儿，我们别一起硬撑。”' },
+        { title: '对自己可以这样提醒', text: phase === 'prepare' ? '“我先把身体和节奏准备好，比临时焦虑更有用。”' : phase === 'pregnancy' ? '“我不需要什么都懂，但我需要稳定、及时、靠谱。”' : '“先把安全和流程做好，再慢慢找自己的带娃手感。”' }
+      ].map(item => `
+        <div class="rounded-3xl p-4 ${item.title.includes('伴侣') ? 'bg-rose-50' : 'bg-sky-50'}">
+          <h4 class="font-semibold text-gray-800 mb-2">${item.title}</h4>
+          <p class="text-gray-600 leading-7">${item.text}</p>
+        </div>
+      `).join('');
+
+      sideNotes.innerHTML = data.tips.map(item => `
+        <div class="rounded-2xl p-3 bg-gray-50">
+          <p class="text-gray-700 leading-7">${item}</p>
+        </div>
+      `).join('');
+
+      hotLinks.innerHTML = data.hot_links.map(href => {
+        const page = Object.entries(phaseData).flatMap(([_, val]) => val.cards).find(card => card.href === href);
+        return `<a href="${page.href}" class="block rounded-2xl border border-gray-100 px-4 py-3 hover:bg-gray-50 transition"><div class="font-medium text-gray-800 mb-1">${page.title}</div><p class="text-gray-500 leading-6">${page.desc}</p></a>`;
+      }).join('');
+
+      phaseButtons.forEach(btn => {
+        btn.className = btn.dataset.phase === phase
+          ? 'phase-btn px-4 py-2 rounded-full text-sm font-medium bg-sky-500 text-white shadow-sm'
+          : 'phase-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-600';
+      });
+
+      bindChecklist();
+    }
+
+    function bindChecklist() {
+      document.querySelectorAll('.phase-check').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const store = JSON.parse(localStorage.getItem(getChecklistKey(currentPhase)) || '{}');
+          store[e.target.dataset.index] = e.target.checked;
+          localStorage.setItem(getChecklistKey(currentPhase), JSON.stringify(store));
+        });
+      });
+    }
+
+    phaseButtons.forEach(btn => btn.addEventListener('click', () => renderPhase(btn.dataset.phase)));
+    resetChecklist.addEventListener('click', () => {
+      localStorage.removeItem(getChecklistKey(currentPhase));
+      renderPhase(currentPhase);
+    });
+
+    const moodButtons = document.querySelectorAll('.mood-btn');
+    const moodResult = document.getElementById('moodResult');
+    const moodText = {
+      '平稳': '今天适合推进一件具体的小事：约检查、记产检、独立带一轮宝宝。',
+      '有点累': '先做任务减法，把最重要的一件事做完就很好。',
+      '压力大': '先别硬顶。把你需要分担的一件事直接说出来。'
+    };
+
+    moodButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mood = btn.dataset.mood;
+        const date = new Date().toLocaleDateString('zh-CN');
+        localStorage.setItem('growf_dad_mood', JSON.stringify({ mood, date }));
+        moodResult.innerHTML = `<span class="font-medium text-gray-800">今天状态：${mood}</span><br><span class="text-gray-600">${moodText[mood]}</span><span class="block text-xs text-gray-400 mt-2">记录于 ${date}</span>`;
+      });
+    });
+
+    const savedMood = localStorage.getItem('growf_dad_mood');
+    if (savedMood) {
+      try {
+        const moodData = JSON.parse(savedMood);
+        moodResult.innerHTML = `<span class="font-medium text-gray-800">今天状态：${moodData.mood}</span><br><span class="text-gray-600">${moodText[moodData.mood] || ''}</span><span class="block text-xs text-gray-400 mt-2">记录于 ${moodData.date}</span>`;
+      } catch (e) {}
+    }
+
+    renderPhase('prepare');
+  </script>
+</body>
+</html>

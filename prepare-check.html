@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孕前检查路线 - Grow+F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- 顶部 -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center">
+          <i class="fas fa-notes-medical text-pink-500 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-pink-600 font-semibold">备孕模式</p>
+          <h1 class="text-xl md:text-2xl font-bold text-gray-800">孕前检查路线</h1>
+          <p class="text-gray-500 text-sm">把“要查什么、何时查、查完看什么”一步讲清楚</p>
+        </div>
+      </div>
+      <a href="Grow+F.html"
+         class="text-sm text-gray-500 hover:text-pink-500 flex items-center">
+        <i class="fas fa-arrow-left mr-1"></i> 返回首页
+      </a>
+    </header>
+
+    <!-- 概览卡片 -->
+    <section class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl shadow-sm p-4">
+        <p class="text-xs text-gray-500 mb-1">当前阶段</p>
+        <p class="text-lg font-semibold text-gray-800 mb-1">孕前检查规划</p>
+        <p class="text-xs text-gray-500">
+          建议在准备怀孕前 <span class="font-semibold">3 个月内</span> 完成主要检查项目。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm p-4">
+        <p class="text-xs text-gray-500 mb-1">重点提醒</p>
+        <ul class="text-sm text-gray-700 space-y-1">
+          <li>· 带上既往检查结果、病历和用药清单。</li>
+          <li>· 如有慢性病（高血压、糖尿病等），优先看专科医生。</li>
+          <li>· 建议夫妻双方一同前往，信息更完整。</li>
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm p-4">
+        <p class="text-xs text-gray-500 mb-1">就诊小卡片</p>
+        <p class="text-sm text-gray-700 mb-1">
+          医院：<span id="quick-hospital" class="font-medium text-gray-900">未填写</span>
+        </p>
+        <p class="text-sm text-gray-700 mb-1">
+          预约时间：<span id="quick-time" class="font-medium text-gray-900">未填写</span>
+        </p>
+        <p class="text-xs text-gray-400">
+          在右侧“就诊信息速记”中保存后会自动同步到这里（仅保存在本机）。
+        </p>
+      </div>
+    </section>
+
+    <!-- 主体 -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左：主要内容 -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- 角色切换 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-user-md text-pink-500 mr-2"></i> 我的检查计划
+            </h2>
+            <span class="inline-flex items-center text-xs px-2 py-1 bg-pink-50
+                         text-pink-600 rounded-full">
+              <i class="fas fa-lightbulb mr-1"></i> 按角色查看不同重点
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-sm text-gray-600">查看对象：</span>
+            <select id="roleSelect"
+                    class="border border-gray-200 rounded-lg px-3 py-2 text-sm
+                           focus:outline-none focus:ring-2 focus:ring-pink-300">
+              <option value="female">女方</option>
+              <option value="male">男方</option>
+              <option value="both">夫妻双方</option>
+            </select>
+          </div>
+
+          <div id="rolePlan" class="text-sm text-gray-700 space-y-2"></div>
+        </section>
+
+        <!-- 检查清单 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+            <i class="fas fa-list-check text-pink-500 mr-2"></i>
+            按优先级拆解检查项目
+          </h2>
+          <p class="text-sm text-gray-600 mb-3">
+            可以把这张表打印或截图，当勾选清单用。
+          </p>
+          <div class="overflow-x-auto text-sm">
+            <table class="min-w-full border border-gray-100 rounded-lg overflow-hidden">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-3 py-2 border-b text-left">优先级</th>
+                  <th class="px-3 py-2 border-b text-left">检查项目</th>
+                  <th class="px-3 py-2 border-b text-left">主要意义</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b text-pink-600 font-medium">必须</td>
+                  <td class="px-3 py-2 border-b">
+                    血常规、尿常规、肝肾功能、血脂、血糖、血型
+                  </td>
+                  <td class="px-3 py-2 border-b">
+                    评估基础健康状况，发现贫血、糖尿病等常见问题。
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b text-pink-600 font-medium">必须</td>
+                  <td class="px-3 py-2 border-b">
+                    乙肝两对半、梅毒、艾滋病、TORCH 等感染筛查
+                  </td>
+                  <td class="px-3 py-2 border-b">
+                    排查传染病风险，保护妈妈和未来宝宝。
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b text-pink-600 font-medium">必须</td>
+                  <td class="px-3 py-2 border-b">
+                    妇科 / 男科检查、盆腔超声、精液常规
+                  </td>
+                  <td class="px-3 py-2 border-b">了解生殖系统情况，为怀孕打基础。</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b text-yellow-600 font-medium">建议</td>
+                  <td class="px-3 py-2 border-b">
+                    甲状腺功能、血压监测、心电图等
+                  </td>
+                  <td class="px-3 py-2 border-b">
+                    避免甲减、心血管疾病在孕期恶化。
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border-b text-gray-600 font-medium">视情况</td>
+                  <td class="px-3 py-2 border-b">
+                    遗传病筛查、地中海贫血等
+                  </td>
+                  <td class="px-3 py-2 border-b">
+                    有家族史或高风险地区时，建议咨询遗传门诊。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 沟通提示 -->
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+            <i class="fas fa-circle-info text-pink-500 mr-2"></i> 和医生沟通的小提示
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div class="bg-pink-50 rounded-lg p-3">
+              <h3 class="font-semibold mb-2">可以提前准备：</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>月经情况：周期是否规律、有无明显痛经。</li>
+                <li>既往疾病和用药史：尤其是慢性病和长期用药。</li>
+                <li>备孕计划：大概希望什么时候怀孕。</li>
+              </ul>
+            </div>
+            <div class="bg-indigo-50 rounded-lg p-3">
+              <h3 class="font-semibold mb-2">建议尽快就医的情况：</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>月经长期很不规律或出血量异常。</li>
+                <li>曾有反复流产、宫外孕史。</li>
+                <li>男方有明显性功能问题或严重睾丸/阴囊不适。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右：就诊速记 -->
+      <aside class="space-y-6">
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-3 flex items-center">
+            <i class="fas fa-clipboard-list text-pink-500 mr-2"></i>
+            就诊信息速记（本地）
+          </h2>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="block text-gray-600 mb-1">就诊医院</label>
+              <input id="hospitalInput" type="text"
+                     class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+                            focus:outline-none focus:ring-2 focus:ring-pink-300"
+                     placeholder="例如：XX市妇幼保健院">
+            </div>
+            <div>
+              <label class="block text-gray-600 mb-1">就诊科室</label>
+              <input id="deptInput" type="text"
+                     class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+                            focus:outline-none focus:ring-2 focus:ring-pink-300"
+                     placeholder="如：生殖门诊 / 妇科 / 男科">
+            </div>
+            <div>
+              <label class="block text-gray-600 mb-1">预约时间</label>
+              <input id="timeInput" type="datetime-local"
+                     class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+                            focus:outline-none focus:ring-2 focus:ring-pink-300">
+            </div>
+            <button id="saveVisitBtn"
+                    class="w-full bg-pink-500 hover:bg-pink-600 text-white rounded-lg py-2
+                           text-sm font-medium">
+              保存到本页
+            </button>
+            <p class="text-xs text-gray-400">
+              数据只保存在你当前浏览器中，不会上传服务器。
+            </p>
+          </div>
+
+          <div id="visitPreview"
+               class="mt-4 hidden text-xs text-gray-600 border-t border-gray-100 pt-3">
+            <p class="font-semibold mb-1">最近保存的就诊计划：</p>
+            <p>医院：<span id="previewHospital"></span></p>
+            <p>科室：<span id="previewDept"></span></p>
+            <p>时间：<span id="previewTime"></span></p>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-sm p-5">
+          <h2 class="text-base font-semibold text-gray-800 mb-2 flex items-center">
+            <i class="fas fa-heart text-pink-500 mr-2"></i> 小结
+          </h2>
+          <p class="text-sm text-gray-700">
+            检查不是“通不通过”的考试，而是帮你和医生一起了解身体现状。
+            结果正常是安心，不正常也是及时发现、有机会调整。
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // 角色说明
+    const roleSelect = document.getElementById('roleSelect');
+    const rolePlan  = document.getElementById('rolePlan');
+    const roleTexts = {
+      female: `
+        <p><strong>女方重点关注：</strong></p>
+        <ul class="list-disc pl-5 mt-1 space-y-1">
+          <li>月经、排卵情况及妇科超声，是判断是否适合怀孕的关键。</li>
+          <li>贫血、甲状腺、糖耐量等会影响孕期母体和胎儿。</li>
+          <li>如有子宫肌瘤、卵巢囊肿等，以前的片子也带上。</li>
+        </ul>`,
+      male: `
+        <p><strong>男方重点关注：</strong></p>
+        <ul class="list-disc pl-5 mt-1 space-y-1">
+          <li>精液常规和男科检查，是了解精子质量的核心。</li>
+          <li>长期熬夜、吸烟、饮酒或在高温/有毒环境工作，要告诉医生。</li>
+          <li>隐睾、疝气手术等既往史也很重要，不要漏说。</li>
+        </ul>`,
+      both: `
+        <p><strong>夫妻双方一起聊一聊：</strong></p>
+        <ul class="list-disc pl-5 mt-1 space-y-1">
+          <li>家族中是否有遗传性疾病或出生缺陷史。</li>
+          <li>是否有需要长期用药的慢性病。</li>
+          <li>准备在哪个时间段怀孕、是否有工作或学业安排。</li>
+        </ul>`
+    };
+    function updateRolePlan() {
+      rolePlan.innerHTML = roleTexts[roleSelect.value];
+    }
+    roleSelect.addEventListener('change', updateRolePlan);
+    updateRolePlan();
+
+    // 就诊速记
+    const hospitalInput = document.getElementById('hospitalInput');
+    const deptInput     = document.getElementById('deptInput');
+    const timeInput     = document.getElementById('timeInput');
+    const saveBtn       = document.getElementById('saveVisitBtn');
+    const visitPreview  = document.getElementById('visitPreview');
+    const previewHospital = document.getElementById('previewHospital');
+    const previewDept     = document.getElementById('previewDept');
+    const previewTime     = document.getElementById('previewTime');
+    const quickHospital   = document.getElementById('quick-hospital');
+    const quickTime       = document.getElementById('quick-time');
+
+    function renderVisit() {
+      const raw = localStorage.getItem('prepare_precheck_visit');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (!data.hospital && !data.time) return;
+
+      visitPreview.classList.remove('hidden');
+      previewHospital.textContent = data.hospital || '未填写';
+      previewDept.textContent     = data.dept || '未填写';
+      previewTime.textContent     = data.time || '未填写';
+
+      quickHospital.textContent = data.hospital || '未填写';
+      quickTime.textContent     = data.time || '未填写';
+    }
+
+    function saveVisit() {
+      const data = {
+        hospital: hospitalInput.value.trim(),
+        dept:     deptInput.value.trim(),
+        time:     timeInput.value
+      };
+      localStorage.setItem('prepare_precheck_visit', JSON.stringify(data));
+      renderVisit();
+    }
+
+    saveBtn.addEventListener('click', saveVisit);
+    renderVisit();
+  </script>
+</body>
+</html>
